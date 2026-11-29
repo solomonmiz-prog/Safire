@@ -35,7 +35,6 @@
             <div class="info">
                 <h1 id="product-name"></h1>
                 <p class="price" id="product-price"></p>
-                <p class="sale-note" id="sale-note" hidden>Use code BLKFDY at checkout for 25% off</p>
                 <p class="desc" id="product-description"></p>
                 <div id="product-meta-row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:-4px;">
                     <p class="desc" id="product-gender" style="margin:0;font-weight:600;"></p>
@@ -135,22 +134,9 @@
 
         const layout = document.getElementById('product-layout');
         const notFound = document.getElementById('not-found');
-        const PDP_BLACK_FRIDAY_SALE_START = new Date(2026, 10, 20, 0, 0, 0);
-        const PDP_BLACK_FRIDAY_SALE_END = new Date(2026, 10, 30, 23, 59, 59);
-        const PDP_BLACK_FRIDAY_DISCOUNT_RATE = 0.25;
 
         function formatPrice(value) {
             return Math.round(Number(value) || 0).toString();
-        }
-
-        function isBlackFridaySaleActive(now = new Date()) {
-            return now >= PDP_BLACK_FRIDAY_SALE_START && now <= PDP_BLACK_FRIDAY_SALE_END;
-        }
-
-        function getSalePrice(value) {
-            const basePrice = Number(value) || 0;
-            if (!isBlackFridaySaleActive()) return basePrice;
-            return Math.max(0, Math.round(basePrice * (1 - PDP_BLACK_FRIDAY_DISCOUNT_RATE)));
         }
 
         function normalizeValue(value) {
@@ -455,22 +441,7 @@
             document.title = `${product.name} | SAFIRE`;
             document.getElementById('product-name').textContent = product.name;
             const priceElement = document.getElementById('product-price');
-            const saleNoteElement = document.getElementById('sale-note');
-            const salePrice = getSalePrice(originalPrice);
-            const hasSaleDiscount = isBlackFridaySaleActive() && originalPrice > 0 && salePrice < originalPrice;
-            if (hasSaleDiscount) {
-                priceElement.innerHTML = `
-                    <span class="sale-price-row">
-                        <span class="sale-price-current">$${formatPrice(salePrice)}</span>
-                        <span class="sale-price-old">$${formatPrice(originalPrice)}</span>
-                    </span>
-                `;
-            } else {
-                priceElement.textContent = `$${formatPrice(originalPrice)}`;
-            }
-            if (saleNoteElement) {
-                saleNoteElement.hidden = !hasSaleDiscount;
-            }
+            priceElement.textContent = `$${formatPrice(originalPrice)}`;
 
             // Ensure PDP uses the same canonical price as product cards.
             // Strategy: prefer global `productsData` (used by product cards). If absent,
@@ -506,21 +477,7 @@
                 const canonical = await getCanonicalPriceFor(product);
                 if (canonical !== null && Number(canonical) !== Number(originalPrice)) {
                     originalPrice = Number(canonical);
-                    const refreshedSalePrice = getSalePrice(originalPrice);
-                    const refreshedDiscount = isBlackFridaySaleActive() && originalPrice > 0 && refreshedSalePrice < originalPrice;
-                    if (refreshedDiscount) {
-                        priceElement.innerHTML = `
-                            <span class="sale-price-row">
-                                <span class="sale-price-current">$${formatPrice(refreshedSalePrice)}</span>
-                                <span class="sale-price-old">$${formatPrice(originalPrice)}</span>
-                            </span>
-                        `;
-                    } else {
-                        priceElement.textContent = `$${formatPrice(originalPrice)}`;
-                    }
-                    if (saleNoteElement) {
-                        saleNoteElement.hidden = !refreshedDiscount;
-                    }
+                    priceElement.textContent = `$${formatPrice(originalPrice)}`;
                 }
             })();
             document.getElementById('product-description').textContent = product.description;

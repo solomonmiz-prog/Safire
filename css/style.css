@@ -42,8 +42,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .price,
-.sale-price-current,
-.sale-price-old,
 .cart-link,
 .product-price {
     font-family: "Inter", sans-serif;
@@ -280,37 +278,6 @@ a {
     text-shadow: none;
 }
 
-.sale-price-row {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.sale-price-current {
-    color: var(--text);
-    font-weight: 700;
-    text-shadow: none;
-}
-
-.sale-price-old {
-    font-size: 12px;
-    color: rgba(20, 20, 20, 0.55);
-    font-weight: 600;
-    text-decoration: line-through;
-    text-decoration-color: rgba(20, 20, 20, 0.7);
-    text-decoration-thickness: 2px;
-}
-
-.sale-note {
-    margin: 2px 0 0;
-    color: rgba(31, 27, 22, 0.65);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
 .product-page {
     max-width: 1280px;
     margin: 0 auto;
@@ -427,11 +394,6 @@ a {
     font-size: clamp(1.2rem, 2vw, 1.7rem);
     color: var(--text);
     line-height: 1.2;
-}
-
-.info .sale-price-current {
-    font-size: clamp(1.2rem, 2vw, 1.7rem);
-    color: var(--text);
 }
 
 .info .desc {
@@ -740,19 +702,9 @@ main.cart-page,
     gap: 8px;
 }
 
-.cart-item-price-current,
-.cart-summary-sale-current {
+.cart-item-price-current {
     color: #5f5c58;
     font-weight: 600;
-}
-
-.cart-item-price-old,
-.cart-summary-sale-old {
-    font-size: 0.78rem;
-    color: rgba(95, 92, 88, 0.68);
-    text-decoration: line-through;
-    text-decoration-color: rgba(95, 92, 88, 0.6);
-    text-decoration-thickness: 2px;
 }
 
 .cart-summary {

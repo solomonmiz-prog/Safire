@@ -408,42 +408,6 @@
             text-shadow: 0 1px 6px rgba(0,0,0,0.5);
         }
 
-        .hero-sale-note {
-            position: absolute;
-            left: 16px;
-            bottom: 14px;
-            z-index: 4;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 2px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #f5f3ef;
-            font-size: 10px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-weight: 700;
-            text-shadow: 0 2px 8px rgba(20, 20, 20, 0.6);
-        }
-
-        .hero-sale-note strong {
-            color: #ffd26a;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-shadow: 0 1px 10px rgba(255, 210, 106, 0.45);
-        }
-
-        .hero-sale-note .hero-sale-percent {
-            font-size: 24px;
-            line-height: 1;
-            letter-spacing: 0.06em;
-            color: #ffffff;
-            font-weight: 800;
-            text-shadow: 0 3px 12px rgba(20, 20, 20, 0.7);
-        }
-
         /* Quick Category Bar */
         .quick-category-bar {
             background: var(--secondary);
@@ -1826,16 +1790,6 @@
             align-items: baseline;
             gap: 8px;
             margin-bottom: 10px;
-        }
-
-        .product-price-old {
-            display: inline;
-            font-size: 12px;
-            color: rgba(120, 120, 120, 0.86);
-            font-weight: 600;
-            text-decoration: line-through;
-            text-decoration-color: rgba(42, 39, 36, 0.55);
-            text-decoration-thickness: 2px;
         }
 
         .product-actions {
@@ -4741,7 +4695,6 @@
             <div class="hero-bg-slide"></div>
         </div>
     </div>
-    <div class="hero-sale-note" id="hero-sale-note" hidden><span class="hero-sale-percent">25% OFF</span><strong>BLKFDY</strong> Use BLKFDY in checkout</div>
 </section>
 
 <div class="filters-toggle-wrap">
@@ -6398,9 +6351,40 @@ const productsData = [
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
 const validProductIds = new Set(productsData.map((product) => product.id));
-const BLACK_FRIDAY_SALE_START = new Date(2026, 10, 20, 0, 0, 0);
-const BLACK_FRIDAY_SALE_END = new Date(2026, 10, 30, 23, 59, 59);
-const BLACK_FRIDAY_DISCOUNT_RATE = 0.25;
+
+function findProductForCartItem(item) {
+    const identifiers = [];
+    if (item && item.productId !== undefined && item.productId !== null) {
+        identifiers.push(String(item.productId).trim());
+    }
+    if (item && item.id !== undefined && item.id !== null) {
+        identifiers.push(String(item.id).trim());
+    }
+    if (identifiers.length === 0) return null;
+
+    return productsData.find((product) => {
+        const productIdentifiers = [product.productId, product.id]
+            .filter((value) => value !== undefined && value !== null && value !== '')
+            .map((value) => String(value).trim());
+
+        return identifiers.some((identifier) => productIdentifiers.includes(identifier));
+    }) || null;
+}
+
+function normalizeCartRegularPrices(items) {
+    return (Array.isArray(items) ? items : []).map((item) => {
+        const matchedProduct = findProductForCartItem(item);
+        const normalizedPrice = matchedProduct
+            ? (Number(matchedProduct.price) || 0)
+            : (Number(item.price) || 0);
+
+        return {
+            ...item,
+            price: normalizedPrice
+        };
+    });
+}
+
 const stripePrices = {
     "safire-horizon-zip-hoodie": "price_1Tn7mf9S93tBM5OXMTuyhDn8",
     "signature-stitch-hoodie": "price_1UKknS9S93tBM5OXx0XjRbaR",
@@ -6425,53 +6409,6 @@ const stripePrices = {
     "waffle-barrel": "price_1UTXFO9S93tBM5OXH3SzMFfm"
 };
 
-function isBlackFridaySaleActive(now = new Date()) {
-    return now >= BLACK_FRIDAY_SALE_START && now <= BLACK_FRIDAY_SALE_END;
-}
-
-function getSalePrice(value) {
-    const basePrice = Number(value) || 0;
-    if (!isBlackFridaySaleActive()) return basePrice;
-    return Math.max(0, Math.round(basePrice * (1 - BLACK_FRIDAY_DISCOUNT_RATE)));
-}
-
-const heroSaleNote = document.getElementById('hero-sale-note');
-if (heroSaleNote) {
-    heroSaleNote.hidden = !isBlackFridaySaleActive();
-}
-
-function findProductForCartItem(item) {
-    const identifiers = [];
-    if (item && item.productId !== undefined && item.productId !== null) {
-        identifiers.push(String(item.productId));
-    }
-    if (item && item.id !== undefined && item.id !== null) {
-        identifiers.push(String(item.id));
-    }
-    if (identifiers.length === 0) return null;
-
-    return productsData.find((product) => {
-        const productIdentifiers = [product.productId, product.id].filter((value) => value !== undefined && value !== null && value !== '');
-        return productIdentifiers.some((productIdentifier) => (
-            identifiers.some((identifier) => String(productIdentifier).trim() === String(identifier).trim())
-        ));
-    });
-}
-
-function normalizeCartSalePrices(items) {
-    return (Array.isArray(items) ? items : []).map((item) => {
-        const matchedProduct = findProductForCartItem(item);
-        const normalizedPrice = matchedProduct
-            ? getSalePrice(Number(matchedProduct.price) || 0)
-            : getSalePrice(Number(item.price) || 0);
-
-        return {
-            ...item,
-            price: normalizedPrice
-        };
-    });
-}
-
 function cartHasValidProduct(item) {
     const identifiers = [];
     if (item && item.productId !== undefined && item.productId !== null) {
@@ -6491,7 +6428,8 @@ function cartHasValidProduct(item) {
     ));
 }
 
-cart = normalizeCartSalePrices(cart.filter(cartHasValidProduct));
+cart = normalizeCartRegularPrices(cart);
+cart = cart.filter(cartHasValidProduct);
 wishlist = wishlist.filter(cartHasValidProduct);
 
 localStorage.setItem('cart', JSON.stringify(cart));
@@ -6570,7 +6508,7 @@ function renderProducts() {
 
     paginatedProducts.forEach(product => {
         const originalPrice = Number(product.price) || 0;
-        const displayPrice = getSalePrice(originalPrice);
+        const displayPrice = originalPrice;
         const isSoldOut = isProductSoldOut(product);
         // Check for low stock (less than 3 items in any size)
         const lowStockSizes = Object.keys(product.stock || {}).filter(size => (Number(product.stock[size]) || 0) > 0 && (Number(product.stock[size]) || 0) < 3);
@@ -6637,8 +6575,7 @@ function renderProducts() {
                 <div class="product-info">
                     <h3>${getProductCardTitle(product)}</h3>
                     <div class="product-price-row">
-                        <div class="product-price">$${displayPrice.toFixed(0)}</div>
-                        ${isBlackFridaySaleActive() && displayPrice < originalPrice ? `<div class="product-price-old">$${originalPrice.toFixed(0)}</div>` : ''}
+                        <div class="product-price">$${originalPrice.toFixed(0)}</div>
                     </div>
                     
                     <!-- Color Options -->
@@ -6764,7 +6701,7 @@ function selectColor(element, productId, colorIndex) {
 
     const addToCartButton = productElement ? productElement.querySelector('.add-to-cart-btn') : null;
     if (addToCartButton) {
-        const displayPrice = getSalePrice(Number(product.price) || 0);
+        const displayPrice = Number(product.price) || 0;
         addToCartButton.setAttribute('onclick', `event.stopPropagation(); addToCart(${product.id}, '${String(product.name).replace(/'/g, "\\'")}', ${displayPrice}, '${frontImage.replace(/'/g, "\\'")}')`);
     }
 
@@ -6800,7 +6737,7 @@ function selectSize(element, productId, size) {
 // Add to Cart
 function addToCart(id, name, price, image) {
     const product = productsData.find(p => p.id === id) || {};
-    const regularPrice = getSalePrice(Number(product.price) || Number(price) || 0);
+    const regularPrice = Number(product.price) || Number(price) || 0;
     let selectedSize = product.selectedSize;
     if (!selectedSize && product.stock) {
         selectedSize = Object.keys(product.stock).find(size => product.stock[size] > 0);

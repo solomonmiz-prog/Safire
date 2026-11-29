@@ -6,46 +6,6 @@ function normalizeCartColor(value) {
     return normalizeCartValue(value).split('/')[0].trim().replace(/\s+/g, '-');
 }
 
-const BLACK_FRIDAY_SALE_START = new Date(2026, 10, 20, 0, 0, 0);
-const BLACK_FRIDAY_SALE_END = new Date(2026, 10, 30, 23, 59, 59);
-const BLACK_FRIDAY_DISCOUNT_RATE = 0.25;
-
-function isBlackFridaySaleActive(now = new Date()) {
-    return now >= BLACK_FRIDAY_SALE_START && now <= BLACK_FRIDAY_SALE_END;
-}
-
-function getSalePrice(value) {
-    const basePrice = Number(value) || 0;
-    if (!isBlackFridaySaleActive()) return basePrice;
-    return Math.max(0, Math.round(basePrice * (1 - BLACK_FRIDAY_DISCOUNT_RATE)));
-}
-
-function formatCartColorLabel(value) {
-    const normalized = normalizeCartColor(value);
-    if (!normalized || normalized === 'default') return 'Default';
-
-    return normalized
-        .split('-')
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ');
-}
-
-function sanitizeCheckoutString(value, maxLength) {
-    const normalized = String(value || '')
-        .replace(/[\u0000-\u001F\u007F]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    if (!normalized) return '';
-    if (!maxLength || normalized.length <= maxLength) return normalized;
-    return normalized.slice(0, maxLength).trim();
-}
-
-function isValidStripePriceId(value) {
-    return /^price_[A-Za-z0-9]+$/.test(String(value || '').trim());
-}
-
 function getCart() {
     try {
         const parsed = JSON.parse(localStorage.getItem('cart') || '[]');
@@ -124,11 +84,11 @@ function getCanonicalProductPrice(productId) {
 
     const normalizedProductId = normalizeCartValue(productId);
     if (normalizedProductId && explicit[normalizedProductId] !== undefined) {
-        return getSalePrice(explicit[normalizedProductId]);
+        return Number(explicit[normalizedProductId]) || 0;
     }
 
     const product = getProductById(productId);
-    return product ? getSalePrice(Number(product.price) || 0) : 0;
+    return product ? Number(product.price) || 0 : 0;
 }
 
 function getColorwayImage(product, colorName) {
@@ -187,7 +147,7 @@ function updateCartCount() {
 function addToCart(item) {
     const cart = getCart();
     const productMatch = getProductById(item.productId || item.id);
-    const regularPrice = productMatch ? getSalePrice(Number(productMatch.price) || 0) : getSalePrice(Number(item.price) || 0);
+    const regularPrice = productMatch ? Number(productMatch.price) || 0 : Number(item.price) || 0;
 
     const normalizedItem = {
         productId: normalizeCartValue(item.productId),
@@ -311,7 +271,7 @@ function renderFrequentlyBought() {
         const image = product.images?.[0]
             || product.colorways?.[0]?.images?.[0]
             || 'images/favicon-diamond.svg';
-        const price = getSalePrice(Number(product.price) || 0);
+        const price = Number(product.price) || 0;
 
         return `
             <a class="frequently-bought-item" href="product.html?id=${encodeURIComponent(product.id)}">
@@ -328,6 +288,8 @@ function renderFrequentlyBought() {
 }
 
 function renderCart() {
+    document.querySelectorAll('.sale-note, .cart-item-price-old, .cart-summary-sale-old, [class*="sale-price-old"], [class*="sale-price-current"].sale-price-current').forEach((element) => element.remove());
+
     const cartItemsContainer = document.getElementById('cart-items');
     const cartTotalElement = document.getElementById('cart-total');
     const cartSubtotalElement = document.getElementById('cart-subtotal');
@@ -353,8 +315,6 @@ function renderCart() {
     updateCartSectionLabel(cart.length);
 
     let total = 0;
-    let originalTotal = 0;
-    let hasSalePricing = false;
     cartItemsContainer.innerHTML = '';
 
     cart.forEach((item, index) => {
@@ -366,16 +326,10 @@ function renderCart() {
             || product?.images?.[0]
             || 'images/favicon-diamond.svg';
 
-        const originalUnitPrice = Number(product?.price) || Number(item.price) || 0;
-        const saleUnitPrice = getSalePrice(originalUnitPrice);
-        const price = saleUnitPrice;
+        const unitPrice = Number(product?.price) || Number(item.price) || 0;
         const quantity = Math.max(1, Number(item.quantity) || 1);
-        const lineTotal = price * quantity;
-        const originalLineTotal = originalUnitPrice * quantity;
+        const lineTotal = unitPrice * quantity;
         total += lineTotal;
-        originalTotal += originalLineTotal;
-        const hasLineSale = isBlackFridaySaleActive() && originalUnitPrice > 0 && saleUnitPrice < originalUnitPrice;
-        if (hasLineSale) hasSalePricing = true;
 
         const row = document.createElement('article');
         row.className = 'cart-item';
@@ -390,7 +344,6 @@ function renderCart() {
                     <p class="cart-item-price">
                         <span class="cart-item-price-row">
                             <span class="cart-item-price-current">$${lineTotal.toFixed(0)}</span>
-                            ${hasLineSale ? `<span class="cart-item-price-old">$${originalLineTotal.toFixed(0)}</span>` : ''}
                         </span>
                     </p>
                     <div class="cart-item-footer">
@@ -408,20 +361,17 @@ function renderCart() {
     });
 
     if (cartSubtotalElement) {
-        if (hasSalePricing && originalTotal > total) {
-            cartSubtotalElement.innerHTML = `<span class="cart-summary-sale-current">$${total.toFixed(0)}</span> <span class="cart-summary-sale-old">$${originalTotal.toFixed(0)}</span>`;
-        } else {
-            cartSubtotalElement.textContent = `$${total.toFixed(0)}`;
-        }
+        cartSubtotalElement.textContent = `$${total.toFixed(0)}`;
     }
 
-    if (hasSalePricing && originalTotal > total) {
-        cartTotalElement.innerHTML = `<span class="cart-summary-sale-current">$${total.toFixed(0)}</span> <span class="cart-summary-sale-old">$${originalTotal.toFixed(0)}</span>`;
-    } else {
-        cartTotalElement.textContent = `$${total.toFixed(0)}`;
-    }
+    cartTotalElement.textContent = `$${total.toFixed(0)}`;
     updateCartCount();
     renderFrequentlyBought();
+
+    const saleTextPattern = /use code\s+blkfdy|black friday|25% off/i;
+    document.querySelectorAll('body *').forEach((element) => {
+        if (element.children.length === 0 && saleTextPattern.test(element.textContent || '')) element.remove();
+    });
 }
 
 async function createStripeCheckoutSession(payload) {
@@ -586,15 +536,6 @@ function handleCheckoutStatus() {
 
     statusElement.style.display = 'none';
     statusElement.textContent = '';
-
-    if (!status && isBlackFridaySaleActive()) {
-        statusElement.style.display = 'block';
-        statusElement.style.background = '#f6f4ef';
-        statusElement.style.color = '#5c564f';
-        statusElement.style.border = '1px solid rgba(42, 39, 36, 0.16)';
-        statusElement.textContent = 'Use code BLKFDY at checkout for 25% off';
-        return;
-    }
 
     if (status === 'success') {
         saveCart([]);

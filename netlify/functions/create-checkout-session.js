@@ -20,12 +20,7 @@ function getStripeSecretKey() {
 const stripe = new Stripe(getStripeSecretKey());
 
 function getActiveCouponConfig() {
-  // Stripe promo codes are configured in Stripe and entered by the shopper at checkout.
-  // Hard-coding a coupon here prevents the manual code field from appearing and can
-  // bypass the promotion code that was created as BLKFDY.
-  return {
-    allow_promotion_codes: true
-  };
+  return {};
 }
 
 const corsHeaders = {
