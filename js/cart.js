@@ -6,6 +6,47 @@ function normalizeCartColor(value) {
     return normalizeCartValue(value).split('/')[0].trim().replace(/\s+/g, '-');
 }
 
+function formatCartColorLabel(colorValue) {
+    const raw = String(colorValue || '').trim();
+    if (!raw) return 'Default';
+
+    return raw
+        .split(/[\s\-_/]+/)
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+        .join(' ');
+}
+
+function sanitizeCheckoutString(value, maxLength) {
+    const limit = Math.max(1, Number(maxLength) || 120);
+    return String(value || '')
+        .replace(/[\r\n\t]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, limit);
+}
+
+function isValidStripePriceId(value) {
+    const candidate = String(value || '').trim();
+    return /^price_[A-Za-z0-9]+$/.test(candidate);
+}
+
+function getProductByName(name) {
+    const normalizedName = normalizeCartValue(name);
+    if (!normalizedName) return null;
+
+    const catalogLists = [];
+    if (typeof products !== 'undefined' && Array.isArray(products)) catalogLists.push(products);
+    if (typeof productsData !== 'undefined' && Array.isArray(productsData)) catalogLists.push(productsData);
+
+    for (const list of catalogLists) {
+        const match = list.find((entry) => normalizeCartValue(entry && entry.name) === normalizedName);
+        if (match) return match;
+    }
+
+    return null;
+}
+
 function getCart() {
     try {
         const parsed = JSON.parse(localStorage.getItem('cart') || '[]');
@@ -14,15 +55,16 @@ function getCart() {
         const sanitizedCart = parsed
             .map((item) => {
                 const normalizedProductId = normalizeCartValue(item.productId || item.id);
-                const matchedProduct = getProductById(normalizedProductId);
-                const normalizedPrice = getCanonicalProductPrice(normalizedProductId) || (matchedProduct ? (Number(matchedProduct.price) || 0) : (Number(item.price) || 0));
+                const matchedProduct = getProductById(normalizedProductId) || getProductByName(item.name);
+                const canonicalProductId = normalizeCartValue(matchedProduct?.id || matchedProduct?.productId || normalizedProductId);
+                const normalizedPrice = getCanonicalProductPrice(canonicalProductId) || (matchedProduct ? (Number(matchedProduct.price) || 0) : (Number(item.price) || 0));
 
                 const selectedImage = String(item.image || item.images?.[0] || '').trim();
                 const resolvedImage = getColorwayImage(matchedProduct, item.color) || selectedImage || matchedProduct?.images?.[0] || matchedProduct?.colorways?.[0]?.images?.[0] || '';
 
                 return {
-                    productId: normalizedProductId,
-                    name: item.name,
+                    productId: canonicalProductId,
+                    name: item.name || matchedProduct?.name || 'Item',
                     color: normalizeCartColor(item.color),
                     size: normalizeCartValue(item.size),
                     price: normalizedPrice,
@@ -30,7 +72,7 @@ function getCart() {
                     image: resolvedImage
                 };
             })
-            .filter((item) => getProductById(item.productId));
+            .filter((item) => getProductById(item.productId) || getProductByName(item.name));
 
         const pricesUpdated = sanitizedCart.some((item) => {
             const originalItem = parsed.find((entry) => {

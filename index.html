@@ -21,7 +21,7 @@
         })();
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@300&display=swap');
         @import url('https://fonts.cdnfonts.com/css/bellaboo');
         @import url('https://fonts.cdnfonts.com/css/neue-montreal');
 
@@ -48,6 +48,7 @@
             color: var(--text-primary);
             line-height: 1.6;
             background-color: #f5f3ef !important;
+            overflow-x: hidden;
         }
 
         body {
@@ -329,6 +330,17 @@
             touch-action: pan-y;
         }
 
+        @media (min-width: 769px) {
+            .hero {
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
         .hero-bg-carousel {
             position: absolute;
             inset: 0;
@@ -372,6 +384,74 @@
 
         .hero-content {
             display: none;
+        }
+
+        .hero-collection-wrap {
+            position: absolute;
+            left: 24px;
+            bottom: 78px;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .hero-collection-trigger {
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.05px;
+            text-transform: uppercase;
+            line-height: 1;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-collection-trigger:hover {
+            transform: translateY(-1px);
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+        }
+
+        .hero-collection-menu {
+            display: none;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .hero-collection-menu.open {
+            display: flex;
+        }
+
+        .hero-collection-option {
+            border: 1px solid rgba(255,255,255,0.48);
+            border-radius: 2px;
+            background: rgba(17, 16, 14, 0.78);
+            color: rgba(255,255,255,0.95);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.75px;
+            text-transform: uppercase;
+            padding: 8px 12px;
+            line-height: 1;
+            white-space: nowrap;
+            text-align: left;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-collection-option.active {
+            background: #f5f3ef;
+            color: #2a2724;
+            border-color: #f5f3ef;
         }
 
         .hero.is-dragging .hero-bg-track {
@@ -994,10 +1074,28 @@
         /* Filters Section */
         .filters-toggle-wrap {
             max-width: 1400px;
-            margin: 0 auto -6px;
+            margin: 8px auto 0;
             padding: 0 20px;
+            display: block;
+        }
+
+        .filters-toggle-head {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .filters-summary-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1px;
+            padding-top: 0;
+        }
+
+        .filters-meta-row {
+            display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
@@ -1016,12 +1114,15 @@
             border-radius: 0;
             cursor: pointer;
             transition: opacity 0.2s ease, transform 0.2s ease;
+            margin-left: auto;
+            align-self: flex-start;
+            margin-top: -4px;
         }
 
         .filters-toggle-btn:hover {
             background: transparent;
             opacity: 0.85;
-            transform: translateY(1px);
+            transform: translateY(-1px);
         }
 
         .filters-toggle-icon {
@@ -1031,10 +1132,24 @@
         }
 
         .filters-toggle-summary {
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 12px;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 900;
             color: #2a2724 !important;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.08em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .filters-toggle-count-sub {
+            font-size: 10px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 300;
+            color: rgba(42,39,36,0.82) !important;
+            letter-spacing: 0.22em;
+            line-height: 1.1;
+            margin-top: 0;
         }
 
         .filters-active-strip {
@@ -1042,6 +1157,7 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
+            margin-top: 0;
         }
 
         .active-filter-chip {
@@ -2035,6 +2151,14 @@
             color: #ffffff;
         }
 
+        .hero ~ footer,
+        .hero ~ footer p,
+        .hero ~ footer span,
+        .hero ~ footer a,
+        .hero ~ footer #footer-contact-info {
+            color: #000000 !important;
+        }
+
         .quick-category-bar {
             border-top: none;
             border-bottom: none;
@@ -2620,20 +2744,45 @@
         .footer-instagram-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 4px;
+            margin: 0;
             color: var(--accent);
             text-decoration: none;
             font-weight: 600;
             font-size: 14px;
+            line-height: 16px;
+        }
+
+        .footer-instagram-link .instagram-icon {
+            display: block;
+            flex: 0 0 16px;
+            width: 16px;
+            height: 16px;
         }
 
         .footer-instagram-link:hover {
             text-decoration: underline;
         }
 
+        .footer-policy-line {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .footer-policy-line a {
+            white-space: nowrap;
+        }
+
         /* Mobile Responsive */
         @media(max-width: 768px) {
+            .footer-policy-line {
+                max-width: 330px;
+                font-size: 10px;
+                line-height: 1.4;
+            }
+
             .wishlist-btn {
                 width: 30px;
                 height: 30px;
@@ -2687,6 +2836,23 @@
 
             .hero-carousel-lines {
                 bottom: 18px;
+            }
+
+            .hero-collection-wrap {
+                left: 18px;
+                bottom: 62px;
+            }
+
+            .hero-collection-trigger {
+                font-size: 13px;
+                padding: 10px 20px;
+                letter-spacing: 0.95px;
+            }
+
+            .hero-collection-option {
+                font-size: 9px;
+                padding: 7px 11px;
+                letter-spacing: 0.7px;
             }
 
             .hero h2 {
@@ -3316,10 +3482,11 @@
             border: none;
             padding: 0;
             cursor: pointer;
+            pointer-events: auto;
             display: inline-flex;
             align-items: center;
             justify-content: flex-start;
-            z-index: 3;
+            z-index: 120;
         }
 
         .menu-line {
@@ -3495,6 +3662,23 @@
 
             .hero-carousel-lines {
                 bottom: 16px;
+            }
+
+            .hero-collection-wrap {
+                left: 16px;
+                bottom: 56px;
+            }
+
+            .hero-collection-trigger {
+                font-size: 12px;
+                letter-spacing: 0.75px;
+                padding: 9px 16px;
+            }
+
+            .hero-collection-option {
+                font-size: 9px;
+                letter-spacing: 0.65px;
+                padding: 7px 10px;
             }
 
             .hero h2 {
@@ -3687,6 +3871,23 @@
 
             .hero-carousel-lines {
                 bottom: 14px;
+            }
+
+            .hero-collection-wrap {
+                left: 14px;
+                bottom: 48px;
+            }
+
+            .hero-collection-trigger {
+                font-size: 11px;
+                padding: 8px 14px;
+                letter-spacing: 0.65px;
+            }
+
+            .hero-collection-option {
+                font-size: 8px;
+                padding: 6px 9px;
+                letter-spacing: 0.5px;
             }
 
             .hero h2 {
@@ -4695,21 +4896,36 @@
             <div class="hero-bg-slide"></div>
         </div>
     </div>
+    <div class="hero-collection-wrap" id="hero-collection-wrap">
+        <button class="hero-collection-trigger" id="hero-collection-trigger" type="button" aria-expanded="false" aria-controls="hero-collection-menu">See Collection</button>
+        <div class="hero-collection-menu" id="hero-collection-menu">
+            <button type="button" class="hero-collection-option" data-hero-collection="bestsellers">Bestsellers</button>
+            <button type="button" class="hero-collection-option" data-hero-collection="new-arrivals">New Arrivals</button>
+            <button type="button" class="hero-collection-option active" data-hero-collection="all">All Items</button>
+        </div>
+    </div>
 </section>
 
 <div class="filters-toggle-wrap">
-    <button class="filters-toggle-btn" id="filters-toggle-btn" type="button" aria-label="Toggle filters" aria-expanded="false" aria-controls="filters-bar-container">
-        <svg class="filters-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-            <circle cx="9" cy="7" r="1.6" fill="currentColor" stroke="none"></circle>
-            <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>
-            <circle cx="12" cy="17" r="1.6" fill="currentColor" stroke="none"></circle>
-        </svg>
-    </button>
-    <span class="filters-toggle-summary" id="filters-toggle-summary">All items</span>
-    <div class="filters-active-strip" id="filters-active-strip" aria-live="polite"></div>
+    <div class="filters-toggle-head">
+        <div class="filters-summary-stack">
+            <span class="filters-toggle-summary" id="filters-toggle-summary">SHOP ALL</span>
+            <div class="filters-meta-row">
+                <span class="filters-toggle-count-sub" id="filters-toggle-count-sub">19 items</span>
+                <div class="filters-active-strip" id="filters-active-strip" aria-live="polite"></div>
+            </div>
+        </div>
+        <button class="filters-toggle-btn" id="filters-toggle-btn" type="button" aria-label="Toggle filters" aria-expanded="false" aria-controls="filters-bar-container">
+            <svg class="filters-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+                <circle cx="9" cy="7" r="1.6" fill="currentColor" stroke="none"></circle>
+                <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>
+                <circle cx="12" cy="17" r="1.6" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </button>
+    </div>
 </div>
 
 <div class="filters-overlay" id="filters-overlay"></div>
@@ -5195,18 +5411,18 @@
 </section>
 
 <!-- Footer -->
-<footer style="background: #f3f1ee; color: #1f1b16; padding: 36px 16px 28px; text-align: center; border-top: 1px solid rgba(20,20,20,0.08);">
+<footer style="background: #f3f1ee; color: #000000; padding: 36px 16px 28px; text-align: center; border-top: 1px solid rgba(20,20,20,0.08);">
     <div class="footer-logo-section">
-        <span style="font-weight: 600; color: #1f1b16;">SAFIRE</span>
+        <span style="font-weight: 600; color: #000000;">SAFIRE</span>
+        <a class="footer-instagram-link" href="https://www.instagram.com/safire_vintage?igsh=NXVqcWw4ZnI5c2pz&utm_source=qr" target="_blank" rel="noopener noreferrer" style="color: #000000; text-decoration: none;">
+            <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.93 1.75a1.07 1.07 0 1 1 0 2.14 1.07 1.07 0 0 1 0-2.14ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            </svg>
+            <span>@safire_vintage</span>
+        </a>
     </div>
-    <p style="color: #1f1b16;">&copy; 2026 SAFIRE. All rights reserved. | <a href="privacy.html" style="color: #1f1b16; text-decoration: none;">Privacy Policy</a> | <a href="#" onclick="toggleFooterContactInfo(event)" style="color: #1f1b16; text-decoration: none;">Contact</a></p>
-    <p id="footer-contact-info" style="display: none; margin-top: 10px; color: #1f1b16; font-size: 14px;">Email: safireorders@gmail.com</p>
-    <a class="footer-instagram-link" href="https://www.instagram.com/safire_vintage?igsh=NXVqcWw4ZnI5c2pz&utm_source=qr" target="_blank" rel="noopener noreferrer" style="color: #1f1b16; text-decoration: none;">
-        <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="vertical-align: middle; margin-right: 6px; width: 16px; height: 16px;">
-            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.93 1.75a1.07 1.07 0 1 1 0 2.14 1.07 1.07 0 0 1 0-2.14ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-        </svg>
-        Follow us on Instagram @safire_vintage
-    </a>
+    <p class="footer-policy-line" style="color: #000000;">2026 SAFIRE | <a href="shipping-policy.html" style="color: #000000; text-decoration: none;">Shipping Policy</a> | <a href="returns-policy.html" style="color: #000000; text-decoration: none;">Returns &amp; Exchanges</a> | <a href="refund-policy.html" style="color: #000000; text-decoration: none;">Refund Policy</a> | <a href="privacy.html" style="color: #000000; text-decoration: none;">Privacy Policy</a> | <a href="terms.html" style="color: #000000; text-decoration: none;">Terms &amp; Conditions</a> | <a href="#" onclick="toggleFooterContactInfo(event)" style="color: #000000; text-decoration: none;">Contact</a></p>
+    <p id="footer-contact-info" style="display: none; margin-top: 10px; color: #000000; font-size: 14px;">Email: safireorders@gmail.com</p>
 </footer>
 
 <script>
@@ -6350,7 +6566,15 @@ const productsData = [
 
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-const validProductIds = new Set(productsData.map((product) => product.id));
+const HIDDEN_PRODUCT_IDS = new Set(['melt-sweatshirt', 'melt-shirt']);
+
+function isVisibleProduct(product) {
+    const productId = String(product && product.productId ? product.productId : '').trim();
+    return !HIDDEN_PRODUCT_IDS.has(productId);
+}
+
+const visibleProductsData = productsData.filter((product) => isVisibleProduct(product));
+const validProductIds = new Set(productsData.map((product) => String(product.id)));
 
 function findProductForCartItem(item) {
     const identifiers = [];
@@ -6429,13 +6653,13 @@ function cartHasValidProduct(item) {
 }
 
 cart = normalizeCartRegularPrices(cart);
-cart = cart.filter(cartHasValidProduct);
-wishlist = wishlist.filter(cartHasValidProduct);
+cart = Array.isArray(cart) ? cart : [];
+wishlist = Array.isArray(wishlist) ? wishlist : [];
 
 localStorage.setItem('cart', JSON.stringify(cart));
 localStorage.setItem('wishlist', JSON.stringify(wishlist));
 
-let filteredProducts = [...productsData];
+let filteredProducts = [...visibleProductsData];
 const DESKTOP_MEDIA_QUERY = '(min-width: 900px)';
 let currentPage = 1;
 
@@ -6458,6 +6682,46 @@ function getProductCardTitle(product) {
     return product && product.name ? product.name : '';
 }
 
+const HERO_BESTSELLER_PRODUCT_IDS = new Set([
+    'waffle-barrel',
+    'script-zip-hoodie',
+    'safire-sweatpants',
+    'oversized-wavy-grid-tshirt',
+    'black-socrates-hoodie',
+    'borough-oversized-tshirt'
+]);
+
+const HERO_NEW_ARRIVAL_PRODUCT_IDS = new Set([
+    'waffle-hoodie',
+    'waffle-beanie',
+    'script-zip-hoodie',
+    'safire-sweatpants'
+]);
+
+function getHeroCollectionTypeForProduct(product) {
+    const productId = String(product && product.productId ? product.productId : '').trim();
+    if (!productId) return 'all';
+    if (HERO_BESTSELLER_PRODUCT_IDS.has(productId)) return 'bestsellers';
+    if (HERO_NEW_ARRIVAL_PRODUCT_IDS.has(productId)) return 'new-arrivals';
+    return 'all';
+}
+
+function isHeroBestseller(product) {
+    const productId = String(product && product.productId ? product.productId : '').trim();
+    return HERO_BESTSELLER_PRODUCT_IDS.has(productId);
+}
+
+function isHeroNewArrival(product) {
+    const productId = String(product && product.productId ? product.productId : '').trim();
+    return HERO_NEW_ARRIVAL_PRODUCT_IDS.has(productId);
+}
+
+function getHeroBadgeLabel(product) {
+    if (isHeroBestseller(product)) return 'BESTSELLER';
+    if (isHeroNewArrival(product)) return 'NEW';
+    return '';
+}
+
 // Render Products
 function isProductSoldOut(product) {
     if (!product || !product.stock) return false;
@@ -6466,10 +6730,36 @@ function isProductSoldOut(product) {
     return quantities.every((qty) => qty <= 0) || !!product.soldOut;
 }
 
+function getPreferredColorIndexForFilters(product, activeFilters) {
+    if (!product || !Array.isArray(product.colors) || product.colors.length === 0) return null;
+
+    const activeColors = Array.isArray(activeFilters && activeFilters.colors) ? activeFilters.colors : [];
+    if (activeColors.length === 0) {
+        const fallbackIndex = product.selectedColor !== undefined ? Number(product.selectedColor) : 0;
+        return Number.isFinite(fallbackIndex) && fallbackIndex >= 0 && fallbackIndex < product.colors.length ? fallbackIndex : 0;
+    }
+
+    for (const activeColor of activeColors) {
+        const target = String(activeColor || '').toLowerCase().trim();
+        if (!target) continue;
+
+        const matchIndex = product.colors.findIndex((color) => {
+            const colorName = String(color && color.name ? color.name : '').toLowerCase();
+            return colorName.includes(target);
+        });
+
+        if (matchIndex >= 0) return matchIndex;
+    }
+
+    const fallbackIndex = product.selectedColor !== undefined ? Number(product.selectedColor) : 0;
+    return Number.isFinite(fallbackIndex) && fallbackIndex >= 0 && fallbackIndex < product.colors.length ? fallbackIndex : 0;
+}
+
 function renderProducts() {
     const productsDiv = document.getElementById('products');
     const paginationDiv = document.getElementById('products-pagination');
     let productsHTML = '';
+    const activeFilters = collectActiveFilters();
 
     const featuredOrder = {
         'waffle-hoodie': 1,
@@ -6480,17 +6770,15 @@ function renderProducts() {
         'oversized-wavy-grid-tshirt': 6,
         'safire-orbit-jersey': 7,
         'black-socrates-hoodie': 8,
-        'signature-stitch-hoodie': 9,
-        'safire-horizon-zip-hoodie': 10,
-        'vintage-crewneck': 11,
-        'mesh-drawstring-shorts': 12,
-        'safire-shores-crewneck': 13,
-        'not-for-everyone-hoodie': 14,
-        'borough-oversized-tshirt': 15,
+        'borough-oversized-tshirt': 9,
+        'signature-stitch-hoodie': 10,
+        'safire-horizon-zip-hoodie': 11,
+        'vintage-crewneck': 12,
+        'mesh-drawstring-shorts': 13,
+        'safire-shores-crewneck': 14,
+        'not-for-everyone-hoodie': 15,
         'classic-quarter-zip': 16,
-        'varsity-jacket': 17,
-        'melt-sweatshirt': 18,
-        'melt-shirt': 19
+        'varsity-jacket': 17
     };
 
     const sortedProducts = [...filteredProducts].sort((a, b) => {
@@ -6519,7 +6807,8 @@ function renderProducts() {
         // Determine which images to use based on selected color
         let currentImage1, currentImage2;
         if (product.colors) {
-            const selectedColorIndex = product.selectedColor !== undefined ? product.selectedColor : 0;
+            const selectedColorIndex = getPreferredColorIndexForFilters(product, activeFilters);
+            product.selectedColor = selectedColorIndex;
             const selectedColor = product.colors[selectedColorIndex];
             currentImage1 = selectedColor.images.front;
             currentImage2 = selectedColor.images.back;
@@ -6537,26 +6826,11 @@ function renderProducts() {
             productBadges = '<div class="product-badge essentials">Everyday Fabric</div>';
         } else if (product.id === 2) {
             productBadges = '<div class="product-badge limited">Limited Drop</div>';
-        } else if (product.productId === 'waffle-hoodie') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'waffle-barrel') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'waffle-beanie') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'script-zip-hoodie') {
-            productBadges = '<div class="product-badge bestseller">BESTSELLER</div>';
-        } else if (product.productId === 'safire-sweatpants') {
-            productBadges = '<div class="product-badge bestseller">BESTSELLER</div>';
-        } else if (product.productId === 'oversized-wavy-grid-tshirt') {
-            productBadges = '<div class="product-badge bestseller">BESTSELLER</div>';
-        } else if (product.productId === 'safire-orbit-jersey') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'melt-sweatshirt') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'melt-shirt') {
-            productBadges = '<div class="product-badge bestseller">NEW</div>';
-        } else if (product.productId === 'black-socrates-hoodie') {
-            productBadges = '<div class="product-badge bestseller">BESTSELLER</div>';
+        } else {
+            const heroBadgeLabel = getHeroBadgeLabel(product);
+            if (heroBadgeLabel) {
+                productBadges = `<div class="product-badge bestseller">${heroBadgeLabel}</div>`;
+            }
         }
 
         const isWaffleBeanieCard = product.productId === 'waffle-beanie';
@@ -7009,6 +7283,183 @@ function selectPayment(element, method) {
     element.querySelector('input[type="radio"]').checked = true;
 }
 
+function escapeEmailHtml(value) {
+        return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+}
+
+function normalizeTextValue(value) {
+        return String(value || '').trim().toLowerCase();
+}
+
+function formatColorLabel(value) {
+        const raw = String(value || '').trim();
+        if (!raw) return 'Default';
+        return raw
+                .split(/[\s\-_/]+/)
+                .filter(Boolean)
+                .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+                .join(' ');
+}
+
+function formatSizeLabel(value) {
+        const raw = String(value || '').trim();
+        if (!raw) return 'One Size';
+        const normalized = normalizeTextValue(raw);
+        if (normalized === 'one size') return 'One Size';
+        return raw.toUpperCase();
+}
+
+function toAbsoluteStoreImageUrl(value) {
+        const src = String(value || '').trim();
+        if (!src) return '';
+        if (/^https?:\/\//i.test(src)) return src;
+
+        const cleaned = src.replace(/^\/+/, '');
+        return `https://safirevintage.com/${cleaned}`;
+}
+
+function findProductForEmailItem(item) {
+        const itemProductId = normalizeTextValue(item && (item.productId || item.id));
+        const itemName = normalizeTextValue(item && item.name);
+
+        return productsData.find((product) => {
+                const identifiers = [product.productId, product.id, product.name]
+                        .filter((value) => value !== undefined && value !== null && value !== '')
+                        .map((value) => normalizeTextValue(value));
+
+                if (itemProductId && identifiers.includes(itemProductId)) return true;
+                if (itemName && normalizeTextValue(product.name) === itemName) return true;
+                return false;
+        }) || null;
+}
+
+function buildOrderEmailPayload(customerInfo, orderId) {
+        const safeItems = Array.isArray(customerInfo && customerInfo.cartItems) ? customerInfo.cartItems : [];
+        const orderDate = new Date().toLocaleString();
+
+        const normalizedItems = safeItems.map((item) => {
+                const product = findProductForEmailItem(item) || {};
+                const quantity = Math.max(1, Number(item.quantity) || 1);
+                const unitPrice = Number(item.price) || Number(product.price) || 0;
+                const lineTotal = unitPrice * quantity;
+
+                const itemColor = normalizeTextValue(item.color);
+                const matchedColor = Array.isArray(product.colors)
+                        ? product.colors.find((color) => normalizeTextValue(color && color.name) === itemColor)
+                        : null;
+
+                const preferredImage = item.image
+                        || (matchedColor && matchedColor.images && matchedColor.images.front)
+                        || product.image1
+                        || '';
+
+                return {
+                        name: String(item.name || product.name || 'Item'),
+                        quantity,
+                        unitPrice,
+                        lineTotal,
+                        sizeLabel: formatSizeLabel(item.size),
+                        colorLabel: formatColorLabel(item.color),
+                        imageUrl: toAbsoluteStoreImageUrl(preferredImage)
+                };
+        });
+
+        const orderDetailsText = normalizedItems.map((entry) => (
+                `• ${entry.name}\n`
+                + `• Quantity: ${entry.quantity}\n`
+                + `• Size: ${entry.sizeLabel}\n`
+                + `• Color: ${entry.colorLabel}\n`
+                + `• Price: $${entry.unitPrice.toFixed(2)}\n`
+                + `• Line Total: $${entry.lineTotal.toFixed(2)}`
+        )).join('\n\n');
+
+        const orderItemsHtml = normalizedItems.map((entry) => `
+                <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e8e3d8;vertical-align:top;">
+                                ${entry.imageUrl ? `<img src="${escapeEmailHtml(entry.imageUrl)}" alt="${escapeEmailHtml(entry.name)}" style="width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #e8e3d8;display:block;background:#f5f2ee;">` : '<div style="width:84px;height:84px;border-radius:10px;border:1px solid #e8e3d8;background:#efeae0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#867765;letter-spacing:0.08em;text-transform:uppercase;">No image</div>'}
+                        </td>
+                        <td style="padding:12px;border-bottom:1px solid #e8e3d8;vertical-align:top;">
+                                <div style="font-size:15px;font-weight:700;color:#2a2724;line-height:1.35;">${escapeEmailHtml(entry.name)}</div>
+                                <div style="margin-top:7px;font-size:12px;color:#333;line-height:1.55;">
+                                        <div><strong style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;">Size:</strong> ${escapeEmailHtml(entry.sizeLabel)}</div>
+                                        <div><strong style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;">Color:</strong> ${escapeEmailHtml(entry.colorLabel)}</div>
+                                        <div><strong style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;">Qty:</strong> ${entry.quantity}</div>
+                                        <div><strong style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;">Unit Price:</strong> $${entry.unitPrice.toFixed(2)}</div>
+                                </div>
+                        </td>
+                        <td style="padding:12px;border-bottom:1px solid #e8e3d8;vertical-align:top;text-align:right;font-size:14px;font-weight:700;color:#2a2724;white-space:nowrap;">$${entry.lineTotal.toFixed(2)}</td>
+                </tr>
+        `).join('');
+
+        const emailHtml = `
+<div style="margin:0;padding:24px 12px;background:#f3efe8;font-family:Arial,Helvetica,sans-serif;color:#2a2724;">
+    <div style="max-width:760px;margin:0 auto;background:#ffffff;border:1px solid #e7e1d5;">
+        <div style="background:#2a2724;padding:24px 28px 18px;text-align:center;">
+            <div style="font-size:28px;line-height:1.2;letter-spacing:0.3em;font-weight:700;color:#ffffff;">SAFIRE</div>
+            <div style="font-size:10px;letter-spacing:0.22em;color:#d5b774;text-transform:uppercase;margin-top:8px;">Vintage Streetwear</div>
+        </div>
+        <div style="padding:28px 26px;">
+            <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#b79d64;font-weight:700;margin-bottom:10px;">Order Confirmed</div>
+            <h1 style="margin:0 0 16px;font-size:34px;line-height:1.1;letter-spacing:-0.03em;color:#2a2724;">Order Confirmed</h1>
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#4a4742;">Thank you for shopping with Safire. Your order is now being prepared with care.</p>
+
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 18px;border-collapse:separate;border-spacing:0 10px;">
+                <tr>
+                    <td style="width:50%;padding:12px 14px;background:#f8f6f1;border:1px solid #e4ddcf;border-radius:10px;">
+                        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;margin-bottom:6px;">Order ID</div>
+                        <div style="font-size:15px;font-weight:700;color:#2a2724;">${escapeEmailHtml(orderId)}</div>
+                    </td>
+                    <td style="width:50%;padding:12px 14px;background:#f8f6f1;border:1px solid #e4ddcf;border-radius:10px;">
+                        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;margin-bottom:6px;">Order Date</div>
+                        <div style="font-size:15px;font-weight:700;color:#2a2724;">${escapeEmailHtml(orderDate)}</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width:50%;padding:12px 14px;background:#2a2724;border:1px solid #2a2724;border-radius:10px;">
+                        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d5b774;margin-bottom:6px;">Total</div>
+                        <div style="font-size:24px;font-weight:700;color:#ffffff;">$${Number(customerInfo.orderTotal || 0).toFixed(2)}</div>
+                    </td>
+                    <td style="width:50%;padding:12px 14px;background:#f8f6f1;border:1px solid #e4ddcf;border-radius:10px;">
+                        <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;margin-bottom:6px;">Customer</div>
+                        <div style="font-size:15px;font-weight:700;color:#2a2724;">${escapeEmailHtml(customerInfo.name)}</div>
+                    </td>
+                </tr>
+            </table>
+
+            <div style="margin:8px 0 10px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#b79d64;font-weight:700;">Order Summary</div>
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;border:1px solid #e8e3d8;border-radius:12px;overflow:hidden;background:#fff;">
+                ${orderItemsHtml}
+            </table>
+
+            <div style="margin-top:20px;background:#f8f6f1;border:1px solid #e4ddcf;border-radius:12px;padding:16px 18px;">
+                <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#867765;margin-bottom:10px;">Shipping Information</div>
+                <div style="font-size:14px;line-height:1.75;color:#1d1d1d;">
+                    ${escapeEmailHtml(customerInfo.name)}<br>
+                    ${escapeEmailHtml(customerInfo.address)}<br>
+                    ${escapeEmailHtml(customerInfo.city)}, ${escapeEmailHtml(customerInfo.state)} ${escapeEmailHtml(customerInfo.zip)}<br>
+                    ${escapeEmailHtml(customerInfo.country)}
+                </div>
+            </div>
+
+            <p style="margin:20px 0 0;text-align:center;font-size:14px;line-height:1.7;color:#4a4742;">Thank you for shopping with Safire.</p>
+        </div>
+    </div>
+</div>`;
+
+        return {
+                orderDate,
+                normalizedItems,
+                orderDetailsText,
+                orderItemsHtml,
+                emailHtml
+        };
+}
+
 // Place Order
 async function placeOrder() {
     // Validate form
@@ -7043,16 +7494,13 @@ async function placeOrder() {
 
     // Send email notification
     try {
-        // Build order details string
-        const orderDetails = customerInfo.cartItems.map(item => {
-            const product = productsData.find(p => p.id === item.id) || {};
-            const colorName = product.colors && product.colors[item.color] ? product.colors[item.color].name : 'Default';
-            return `• ${item.name}\n• Quantity: ${item.quantity}\n• Size: ${item.size}\n• Color: ${colorName}\n• Price: $${item.price.toFixed(0)}`;
-        }).join('\n\n');
+        const emailPayload = buildOrderEmailPayload(customerInfo, orderId);
 
         const templateParams = {
             order_id: orderId,
             total: customerInfo.orderTotal,
+            order_date: emailPayload.orderDate,
+            order_status: 'Pending Payment',
             customer_name: customerInfo.name,
             customer_email: customerInfo.email,
             customer_phone: customerInfo.phone,
@@ -7061,7 +7509,12 @@ async function placeOrder() {
             state: customerInfo.state,
             zip: customerInfo.zip,
             country: customerInfo.country,
-            order_details: orderDetails
+            order_details: emailPayload.orderDetailsText,
+            order_items_html: emailPayload.orderItemsHtml,
+            email_html: emailPayload.emailHtml,
+            html_content: emailPayload.emailHtml,
+            message_html: emailPayload.emailHtml,
+            order_details_text: emailPayload.orderDetailsText
         };
 
         const result = await emailjs.send(
@@ -7106,13 +7559,19 @@ function showConfirmation(customerInfo, orderId) {
 
     // Show order items with sizes and colors
     const itemsList = document.getElementById('order-items-list');
-    itemsList.innerHTML = '<strong>Items Ordered:</strong><br>';
-    customerInfo.cartItems.forEach(item => {
-        const colorName = item.color !== undefined ? getColorName(item.color, item.id) : '';
-        const sizeInfo = item.size ? ` (Size: ${item.size})` : '';
-        const colorInfo = colorName ? ` (Color: ${colorName})` : '';
-        itemsList.innerHTML += `• ${item.name}${sizeInfo}${colorInfo} - Qty: ${item.quantity}<br>`;
-    });
+    itemsList.innerHTML = '<strong style="display:block;margin-bottom:10px;">Items Ordered</strong>';
+    const confirmationPayload = buildOrderEmailPayload(customerInfo, orderId);
+    itemsList.innerHTML += confirmationPayload.normalizedItems.map((item) => `
+        <div style="display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:start;padding:10px;border:1px solid rgba(42,39,36,0.12);background:#ffffff;border-radius:10px;margin-bottom:8px;">
+            ${item.imageUrl ? `<img src="${escapeEmailHtml(item.imageUrl)}" alt="${escapeEmailHtml(item.name)}" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid rgba(42,39,36,0.12);">` : '<div style="width:64px;height:64px;border-radius:8px;border:1px solid rgba(42,39,36,0.12);display:flex;align-items:center;justify-content:center;font-size:10px;color:#867765;">No image</div>'}
+            <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:#2a2724;line-height:1.35;">${escapeEmailHtml(item.name)}</div>
+                <div style="font-size:11px;color:#666;line-height:1.55;margin-top:3px;">Size: ${escapeEmailHtml(item.sizeLabel)} | Color: ${escapeEmailHtml(item.colorLabel)} | Qty: ${item.quantity}</div>
+                <div style="font-size:11px;color:#666;line-height:1.45;">Unit: $${item.unitPrice.toFixed(2)}</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:#2a2724;white-space:nowrap;">$${item.lineTotal.toFixed(2)}</div>
+        </div>
+    `).join('');
 
     const paymentBox = document.getElementById('payment-instructions-box');
 
@@ -7154,12 +7613,14 @@ function sendOrderEmail(customerInfo, orderId) {
         date: new Date().toISOString(),
         status: 'Pending Payment'
     }));
+
+    const emailPayload = buildOrderEmailPayload(customerInfo, orderId);
     // Create email data
     const emailContent = `
 New Order Received!
 
 ORDER ID: ${orderId}
-Date: ${new Date().toLocaleString()}
+Date: ${emailPayload.orderDate}
 
 CUSTOMER INFORMATION:
 Name: ${customerInfo.name}
@@ -7173,12 +7634,14 @@ ${customerInfo.city}, ${customerInfo.state} ${customerInfo.zip}
 ${customerInfo.country}
 
 ORDER ITEMS:
-${customerInfo.cartItems.map(item => `- ${item.name} x${item.quantity} = $${(item.price * item.quantity).toFixed(0)}`).join('\n')}
+${emailPayload.normalizedItems.map(item => `- ${item.name} | Size: ${item.sizeLabel} | Color: ${item.colorLabel} | Qty: ${item.quantity} | Unit: $${item.unitPrice.toFixed(2)} | Line: $${item.lineTotal.toFixed(2)}`).join('\n')}
 
 ORDER TOTAL: $${customerInfo.orderTotal.toFixed(0)}
 
 STATUS: Pending Payment
     `;
+
+    localStorage.setItem('latest_order_email_preview_html', emailPayload.emailHtml);
     console.log('✓ Order saved locally');
     console.log(emailContent);
 }
@@ -7252,6 +7715,84 @@ function productMatchesSearch(product, query) {
 }
 
 let activeQuickCategory = 'all';
+let activeHeroCollection = 'all';
+const FILTER_STATE_STORAGE_KEY = 'safire.filters.state.v2';
+
+function saveFilterState() {
+    try {
+        const priceRangeInput = document.getElementById('price-range-filter');
+        const searchInput = document.getElementById('search-input');
+        const priceRangeMax = Number(priceRangeInput?.max || 0);
+        const priceRangeValue = Number(priceRangeInput?.value || priceRangeMax);
+        const hasCustomMaxPrice = Number.isFinite(priceRangeValue)
+            && Number.isFinite(priceRangeMax)
+            && priceRangeValue < priceRangeMax;
+
+        const state = {
+            genders: Array.from(document.querySelectorAll('.gender-filter:checked')).map((cb) => String(cb.value).toLowerCase()),
+            sizes: Array.from(document.querySelectorAll('.size-filter:checked')).map((cb) => String(cb.value).toUpperCase()),
+            products: Array.from(document.querySelectorAll('.product-filter:checked')).map((cb) => String(cb.value).toLowerCase()),
+            colors: Array.from(document.querySelectorAll('.color-filter:checked')).map((cb) => String(cb.value).toLowerCase()),
+            maxPrice: hasCustomMaxPrice ? priceRangeValue : null,
+            hasCustomMaxPrice,
+            searchTerm: String(searchInput?.value || '').trim(),
+            quickCategory: activeQuickCategory,
+            heroCollection: activeHeroCollection
+        };
+
+        sessionStorage.setItem(FILTER_STATE_STORAGE_KEY, JSON.stringify(state));
+    } catch (_error) {
+        // Ignore storage errors in private browsing or restricted environments.
+    }
+}
+
+function restoreFilterState() {
+    try {
+        const rawState = sessionStorage.getItem(FILTER_STATE_STORAGE_KEY);
+        if (!rawState) return;
+
+        const state = JSON.parse(rawState);
+        if (!state || typeof state !== 'object') return;
+
+        const setCheckedValues = (selector, values, normalize) => {
+            const allowedValues = new Set((Array.isArray(values) ? values : []).map((value) => normalize(value)));
+            document.querySelectorAll(selector).forEach((input) => {
+                input.checked = allowedValues.has(normalize(input.value));
+            });
+        };
+
+        setCheckedValues('.gender-filter', state.genders, (value) => String(value).toLowerCase());
+        setCheckedValues('.size-filter', state.sizes, (value) => String(value).toUpperCase());
+        setCheckedValues('.product-filter', state.products, (value) => String(value).toLowerCase());
+        setCheckedValues('.color-filter', state.colors, (value) => String(value).toLowerCase());
+
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.value = String(state.searchTerm || '');
+
+        const priceRangeInput = document.getElementById('price-range-filter');
+        const savedMaxPrice = Number(state.maxPrice);
+        const shouldRestoreCustomMaxPrice = !!state.hasCustomMaxPrice && Number.isFinite(savedMaxPrice);
+        if (priceRangeInput) {
+            if (shouldRestoreCustomMaxPrice) {
+                priceRangeInput.dataset.persistedValue = String(savedMaxPrice);
+                priceRangeInput.value = String(savedMaxPrice);
+            } else {
+                delete priceRangeInput.dataset.persistedValue;
+                priceRangeInput.value = priceRangeInput.max;
+            }
+            updatePriceRangeDisplay();
+        }
+
+        const nextQuickCategory = String(state.quickCategory || 'all');
+        activeQuickCategory = nextQuickCategory || 'all';
+
+        const nextHeroCollection = String(state.heroCollection || 'all');
+        const allowedHeroCollections = new Set(['all', 'bestsellers', 'new-arrivals']);
+        activeHeroCollection = allowedHeroCollections.has(nextHeroCollection) ? nextHeroCollection : 'all';
+    } catch (_error) {
+        // Ignore malformed stored state.
+    }
+}
 
 function getProductCategoryTags(product) {
     const productGender = normalizeSearchText(product.gender || 'men');
@@ -7284,6 +7825,13 @@ function getProductCategoryTags(product) {
 function matchesQuickCategory(product, category) {
     if (!category || category === 'all') return true;
     return getProductCategoryTags(product).has(category);
+}
+
+function matchesHeroCollection(product, heroCollection) {
+    if (!heroCollection || heroCollection === 'all') return true;
+    if (heroCollection === 'bestsellers') return isHeroBestseller(product);
+    if (heroCollection === 'new-arrivals') return isHeroNewArrival(product);
+    return true;
 }
 
 function updateQuickCategoryState() {
@@ -7331,7 +7879,7 @@ document.getElementById('search-input').addEventListener('input', () => {
 function getSearchSuggestionCandidates() {
     const entries = new Map();
 
-    productsData.forEach((product) => {
+    visibleProductsData.forEach((product) => {
         const productName = String(product.name || '').trim();
         if (productName) entries.set(productName.toLowerCase(), productName);
 
@@ -7513,7 +8061,8 @@ function collectActiveFilters() {
         colors: Array.from(document.querySelectorAll('.color-filter:checked')).map((cb) => String(cb.value).toLowerCase()),
         maxPrice: Number(document.getElementById('price-range-filter')?.value || Infinity),
         searchTerm: String(document.getElementById('search-input')?.value || '').trim(),
-        quickCategory: activeQuickCategory
+        quickCategory: activeQuickCategory,
+        heroCollection: activeHeroCollection
     };
 }
 
@@ -7551,8 +8100,9 @@ function productMatchesActiveFilters(product, activeFilters) {
     ));
     const searchMatch = productMatchesSearch(product, activeFilters.searchTerm);
     const quickCategoryMatch = matchesQuickCategory(product, activeFilters.quickCategory);
+    const heroCollectionMatch = matchesHeroCollection(product, activeFilters.heroCollection);
 
-    return genderMatch && sizeMatch && productMatch && priceMatch && colorMatch && searchMatch && quickCategoryMatch;
+    return genderMatch && sizeMatch && productMatch && priceMatch && colorMatch && searchMatch && quickCategoryMatch && heroCollectionMatch;
 }
 
 function initializeFilterOptionLabels() {
@@ -7599,7 +8149,7 @@ function updateFilterOptionCounts() {
                 [config.key]: Array.from(new Set([...(activeFilters[config.key] || []), optionValue]))
             };
 
-            const matchCount = productsData.filter((product) => productMatchesActiveFilters(product, scopedFilters)).length;
+            const matchCount = visibleProductsData.filter((product) => productMatchesActiveFilters(product, scopedFilters)).length;
             const countEl = input.closest('label')?.querySelector('.filter-option-count');
             if (countEl) countEl.textContent = String(matchCount);
         });
@@ -7608,17 +8158,21 @@ function updateFilterOptionCounts() {
 
 function updateFilterSummaryText(totalMatches) {
     const summaryEl = document.getElementById('filters-toggle-summary');
+    const subCountEl = document.getElementById('filters-toggle-count-sub');
     const panelCountEl = document.getElementById('filters-match-count');
     const activeFilters = collectActiveFilters();
     const activeCount = activeFilters.genders.length + activeFilters.sizes.length + activeFilters.products.length + activeFilters.colors.length
         + ((activeFilters.searchTerm && activeFilters.searchTerm.length > 0) ? 1 : 0)
         + ((Number.isFinite(activeFilters.maxPrice) && Number(activeFilters.maxPrice) < Number(document.getElementById('price-range-filter')?.max || activeFilters.maxPrice)) ? 1 : 0)
-        + ((activeQuickCategory !== 'all') ? 1 : 0);
+        + ((activeQuickCategory !== 'all') ? 1 : 0)
+        + ((activeHeroCollection !== 'all') ? 1 : 0);
 
     if (summaryEl) {
-        summaryEl.textContent = activeCount > 0
-            ? `${activeCount} filter${activeCount === 1 ? '' : 's'} • ${totalMatches} item${totalMatches === 1 ? '' : 's'}`
-            : `All items (${totalMatches})`;
+        summaryEl.textContent = activeCount > 0 ? `${activeCount} active filter${activeCount === 1 ? '' : 's'}` : 'SHOP ALL';
+    }
+
+    if (subCountEl) {
+        subCountEl.textContent = `${totalMatches} item${totalMatches === 1 ? '' : 's'}`;
     }
 
     if (panelCountEl) {
@@ -7651,6 +8205,14 @@ function updateActiveFilterChips() {
         chips.push({ group: 'quick', value: activeQuickCategory, label: `Category: ${activeQuickCategory}` });
     }
 
+    if (activeHeroCollection !== 'all') {
+        const labelMap = {
+            'bestsellers': 'Collection: Bestsellers',
+            'new-arrivals': 'Collection: New Arrivals'
+        };
+        chips.push({ group: 'heroCollection', value: activeHeroCollection, label: labelMap[activeHeroCollection] || 'Collection' });
+    }
+
     chipsWrap.innerHTML = chips.map((chip) => (
         `<button type="button" class="active-filter-chip" onclick="removeFilterChip('${chip.group}','${String(chip.value).replace(/'/g, "\\'")}')">${chip.label}<span class="active-filter-chip-x">x</span></button>`
     )).join('');
@@ -7668,6 +8230,8 @@ function removeFilterChip(group, value) {
         if (searchInput) searchInput.value = '';
     } else if (group === 'quick') {
         activeQuickCategory = 'all';
+    } else if (group === 'heroCollection') {
+        activeHeroCollection = 'all';
     } else {
         const selectorMap = {
             gender: '.gender-filter',
@@ -7690,10 +8254,52 @@ function removeFilterChip(group, value) {
 
 window.removeFilterChip = removeFilterChip;
 
+function updateHeroCollectionState() {
+    const trigger = document.getElementById('hero-collection-trigger');
+    const options = document.querySelectorAll('.hero-collection-option');
+    options.forEach((option) => {
+        option.classList.toggle('active', option.dataset.heroCollection === activeHeroCollection);
+    });
+
+    if (!trigger) return;
+
+    trigger.textContent = 'See Collection';
+}
+
+function initHeroCollectionFilter() {
+    const trigger = document.getElementById('hero-collection-trigger');
+    const menu = document.getElementById('hero-collection-menu');
+    const wrap = document.getElementById('hero-collection-wrap');
+    if (!trigger || !menu || !wrap) return;
+
+    trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = !menu.classList.contains('open');
+        menu.classList.toggle('open', isOpen);
+        trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    menu.querySelectorAll('.hero-collection-option').forEach((option) => {
+        option.addEventListener('click', () => {
+            activeHeroCollection = option.dataset.heroCollection || 'all';
+            menu.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+            applyFilters();
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('#hero-collection-wrap')) {
+            menu.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
+
 function applyFilters() {
     const activeFilters = collectActiveFilters();
 
-    filteredProducts = productsData.filter((product) => productMatchesActiveFilters(product, activeFilters));
+    filteredProducts = visibleProductsData.filter((product) => productMatchesActiveFilters(product, activeFilters));
 
     currentPage = 1;
     renderProducts();
@@ -7702,6 +8308,8 @@ function applyFilters() {
     updateFilterSummaryText(filteredProducts.length);
     updateActiveFilterChips();
     updateQuickCategoryState();
+    updateHeroCollectionState();
+    saveFilterState();
 }
 
 function updateFilterStates() {
@@ -7721,6 +8329,8 @@ function updateFilterStates() {
 // Initialize
 updatePriceRangeDisplay();
 initializeFilterOptionLabels();
+initHeroCollectionFilter();
+restoreFilterState();
 applyFilters();
 updateCartDisplay();
 updateWishlistDisplay();
@@ -8329,10 +8939,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const expressNext = document.getElementById('express-next-btn');
     const productsGrid = document.getElementById('products');
 
-    if (priceRangeInput && Array.isArray(productsData) && productsData.length > 0) {
-        const maxProductPrice = Math.max(...productsData.map(product => Number(product.price || 0)));
+    if (priceRangeInput && Array.isArray(visibleProductsData) && visibleProductsData.length > 0) {
+        const maxProductPrice = Math.max(...visibleProductsData.map(product => Number(product.price || 0)));
+        const minProductPrice = Number(priceRangeInput.min || 0);
+        const persistedValue = Number(priceRangeInput.dataset.persistedValue);
+        const currentValue = Number(priceRangeInput.value);
+        const preferredValue = Number.isFinite(persistedValue) ? persistedValue : currentValue;
+
         priceRangeInput.max = String(maxProductPrice);
-        priceRangeInput.value = String(maxProductPrice);
+        if (Number.isFinite(preferredValue)) {
+            const boundedValue = Math.max(minProductPrice, Math.min(maxProductPrice, preferredValue));
+            priceRangeInput.value = String(boundedValue);
+        } else {
+            priceRangeInput.value = String(maxProductPrice);
+        }
+
+        delete priceRangeInput.dataset.persistedValue;
         updatePriceRangeDisplay();
     }
 

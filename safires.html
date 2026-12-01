@@ -1431,16 +1431,20 @@
         .footer-instagram-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 4px;
+            margin: 0;
             color: var(--accent);
             text-decoration: none;
             font-weight: 600;
             font-size: 14px;
+            line-height: 16px;
         }
 
-        .footer-instagram-link:hover {
-            text-decoration: underline;
+        .footer-instagram-link .instagram-icon {
+            display: block;
+            flex: 0 0 16px;
+            width: 16px;
+            height: 16px;
         }
 
         /* Mobile Responsive */
@@ -1754,13 +1758,6 @@
             transform: translateY(0);
         }
 
-        .place-order-btn:disabled {
-            background: #e0e0e0;
-            border-color: #e0e0e0;
-            color: #999;
-            cursor: not-allowed;
-        }
-
         /* Order Confirmation */
         .confirmation-modal {
             position: fixed;
@@ -1983,7 +1980,7 @@
             }
 
             .hero p {
-                font-size: 16px;
+                font-size: 14px;
             }
 
             .products {
@@ -1997,94 +1994,10 @@
                 aspect-ratio: 1 / 1;
             }
 
-            .image-swap img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center;
-            }
-
-            .product {
-                max-width: 100%;
-            }
-
-            .product-info {
-                padding: 14px;
-            }
-
-            .product-category {
-                font-size: 10px;
-                margin-bottom: 4px;
-            }
-
-            .product-info h3 {
-                font-size: 15px;
-                margin-bottom: 6px;
-            }
-
-            .product-info p {
-                font-size: 12px;
-                margin-bottom: 8px;
-                min-height: 30px;
-            }
-
-            .product-price {
-                font-size: 16px;
-                margin-bottom: 8px;
-            }
-
-            .size-selector {
-                margin: 10px 0;
-            }
-
-            .size-selector label {
-                font-size: 12px;
-                margin-bottom: 6px;
-            }
-
-            .size-options {
-                gap: 6px;
-            }
-
-            .size-option {
-                padding: 6px 9px;
-                font-size: 12px;
-            }
-
-            .product-actions {
-                gap: 6px;
-            }
-
-            .quick-category-container {
-                gap: 5px;
-                flex-wrap: wrap;
-            }
-
-            .quick-category-btn {
-                font-size: 10px;
-                padding: 5px 8px;
-            }
-
-            .why-choose-grid, .testimonials-grid, .complete-look-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .why-choose-section h2,
-            .testimonials-section h2,
-            .complete-look-section h2 {
-                font-size: 36px;
-                margin-bottom: 40px;
-            }
-
             .checkout-modal {
                 width: 95%;
                 max-width: none;
                 top: 50%;
-            }
-
-            .checkout-body {
-                padding: 20px;
             }
 
             .cart-modal {
@@ -2092,48 +2005,8 @@
                 right: -100%;
             }
 
-            .cart-modal.open {
-                right: 0;
-            }
-
-            .add-to-cart-btn {
-                padding: 8px 10px;
-                font-size: 12px;
-                min-height: 34px;
-                border-width: 1.5px;
-            }
-
-            .btn {
-                padding: 12px 20px;
-                font-size: 14px;
-                min-height: 44px;
-            }
-
-            .filters-section {
-                padding: 15px;
-                margin: 20px 10px;
-                flex-direction: row;
-                align-items: center;
-                justify-content: flex-start;
-                flex-wrap: wrap;
-            }
-
-            .filter-group {
-                flex-direction: row;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 8px;
-                width: 100%;
-            }
-
-            .signup-form {
-                flex-direction: column;
-            }
-
-            .signup-form input,
-            .signup-form button {
-                width: 100%;
-                min-width: auto;
+            .wishlist-modal {
+                left: -100%;
             }
         }
 
@@ -2234,87 +2107,37 @@
                 border-width: 1px;
             }
 
-            .nav {
-                gap: 20px;
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                min-height: 44px;
             }
 
-            .search-bar {
-                width: 140px;
-                font-size: 13px;
-            }
-
-            .cart-header,
-            .wishlist-header {
+            .filters-section {
                 padding: 15px;
+                margin: 20px 10px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                flex-wrap: wrap;
             }
 
-            .checkout-modal {
-                width: 98%;
-            }
-
-            .checkout-body {
-                padding: 15px;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .payment-methods h4 {
-                margin-top: 15px;
-            }
-
-            header {
-                flex-direction: column;
-                gap: 10px;
-                padding: 10px 16px 10px 8px;
-            }
-
-            .header-right {
-                position: static;
-                right: auto;
-                top: auto;
-                transform: none;
-                width: 100%;
-                justify-content: center;
-                gap: 12px;
-            }
-
-            .logo-img {
-                height: 66px;
-            }
-
-            .logo-wordmark {
-                height: 54px;
-                transform: scale(3);
-            }
-
-            .logo-container {
-                margin-left: -4px;
-                transform: none;
-            }
-
-            .confirm-actions {
-                flex-direction: column;
-            }
-
-            .confirm-actions button {
+            .filter-group {
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
                 width: 100%;
             }
 
-            .filters-bar-container {
-                padding: 14px 12px;
+            .signup-form {
+                flex-direction: column;
             }
 
-            .filter-label {
-                font-size: 11px;
-            }
-
-            .filter-btn {
-                padding: 8px 11px;
-                font-size: 12px;
-                gap: 6px;
+            .signup-form input,
+            .signup-form button {
+                width: 100%;
+                min-width: auto;
             }
         }
 
@@ -2893,14 +2716,14 @@
     <div class="footer-logo-section">
         <img src="images/BFE09C59-E492-4B6A-B36E-F82B9EC6EE12_1_102_o.transparent.png" alt="Safire Logo">
         <span style="font-weight: 600; color: var(--primary);">SAFIRE</span>
+        <a class="footer-instagram-link" href="https://www.instagram.com/safire_vintage?igsh=NXVqcWw4ZnI5c2pz&utm_source=qr" target="_blank" rel="noopener noreferrer">
+            <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.93 1.75a1.07 1.07 0 1 1 0 2.14 1.07 1.07 0 0 1 0-2.14ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            </svg>
+            <span>@safire_vintage</span>
+        </a>
     </div>
-    <p>&copy; 2026 SAFIRE. All rights reserved. | <a href="privacy.html" style="color: var(--accent); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--accent); text-decoration: none;">Contact</a></p>
-    <a class="footer-instagram-link" href="https://www.instagram.com/safire_vintage?igsh=NXVqcWw4ZnI5c2pz&utm_source=qr" target="_blank" rel="noopener noreferrer">
-        <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.93 1.75a1.07 1.07 0 1 1 0 2.14 1.07 1.07 0 0 1 0-2.14ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-        </svg>
-        Follow us on Instagram @safire_vintage
-    </a>
+    <p>2026 SAFIRE | <a href="shipping-policy.html" style="color: var(--accent); text-decoration: none;">Shipping Policy</a> | <a href="returns-policy.html" style="color: var(--accent); text-decoration: none;">Returns &amp; Exchanges</a> | <a href="refund-policy.html" style="color: var(--accent); text-decoration: none;">Refund Policy</a> | <a href="privacy.html" style="color: var(--accent); text-decoration: none;">Privacy Policy</a> | <a href="terms.html" style="color: var(--accent); text-decoration: none;">Terms &amp; Conditions</a> | <a href="#" style="color: var(--accent); text-decoration: none;">Contact</a></p>
 </footer>
 
 <script>
@@ -3791,8 +3614,6 @@ function trackOrder() {
 
 // Send Order Email
 function sendOrderEmail(customerInfo, orderId) {
-<<<<<<< HEAD
-=======
     // Store order in localStorage for internal order tracking
     localStorage.setItem('order_' + orderId, JSON.stringify({
         ...customerInfo,
@@ -3801,7 +3622,6 @@ function sendOrderEmail(customerInfo, orderId) {
         status: 'Pending Payment'
     }));
     
->>>>>>> 9f113d7 (fix price id for mesh shorts)
     // Create email data
     const emailContent = `
 New Order Received!
@@ -3827,13 +3647,8 @@ ORDER TOTAL: $${customerInfo.orderTotal.toFixed(0)}
 
 STATUS: Pending Payment
     `;
-<<<<<<< HEAD
-
-    console.log('Order details prepared for notification.');
-=======
     
-    console.log('✓ Order saved locally');
->>>>>>> 9f113d7 (fix price id for mesh shorts)
+    console.log('Order details prepared for notification.');
     console.log(emailContent);
 }
 
@@ -4185,7 +4000,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-
 </script>
 
 </body>

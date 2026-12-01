@@ -328,7 +328,7 @@ a {
     opacity: 1;
     filter: none;
     transition: transform 0.18s ease, transform-origin 0.06s linear;
-    touch-action: pan-y;
+    touch-action: auto;
 }
 
 #main-image.zoomed {

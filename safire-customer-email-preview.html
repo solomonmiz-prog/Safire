@@ -293,6 +293,21 @@
     </style>
   </head>
   <body>
+    <script>
+      (function renderLatestGeneratedPreview() {
+        try {
+          var latest = localStorage.getItem('latest_order_email_preview_html');
+          if (!latest) return;
+
+          document.body.style.margin = '0';
+          document.body.style.padding = '0';
+          document.body.style.background = '#f3efe8';
+          document.body.innerHTML = latest;
+        } catch (_error) {
+          // Keep the static preview fallback.
+        }
+      })();
+    </script>
     <div class="email-shell">
       <div class="brand-bar">
         <div class="brand-main">SAFIRE</div>
@@ -300,6 +315,7 @@
       </div>
 
       <div class="email-body">
+        <div style="display:inline-block;margin-bottom:12px;padding:7px 12px;border-radius:999px;background:#1f1b16;color:#f3efe8;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;">New 2026 Email Redesign</div>
         <div class="eyebrow">Order confirmed</div>
         <h1>Order Confirmed</h1>
         <p class="intro">Thank you for shopping with Safire. Your order is now being prepared with care.</p>
