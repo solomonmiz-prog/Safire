@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAFIRE Product</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon-diamond.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261130-1">
+    <link rel="stylesheet" href="css/style.css?v=20261201-3">
 </head>
 <body style="background:#ffffff; color:#5f5c58;">
     <header class="site-header product-header" style="padding:16px 20px 12px;border-bottom:1px solid rgba(20,20,20,0.08);background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 0 rgba(20,20,20,0.02);">
@@ -27,8 +27,8 @@
                 <div class="main-image-wrap" id="main-image-wrap">
                     <img id="main-image" src="" alt="Product image" draggable="false">
                     <div class="color-options-side" id="color-options"></div>
+                    <div class="image-counter" id="image-counter" aria-live="polite"></div>
                 </div>
-                <div class="image-dots" id="image-dots"></div>
                 <div class="thumbnail-row" id="thumbnail-row"></div>
             </div>
 
@@ -41,8 +41,8 @@
                     <p class="desc" id="selected-color-label" style="margin:0;font-weight:600;"></p>
                 </div>
 
-                <div class="size-block" style="display:grid;gap:10px;">
-                    <div class="size-header-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:20px;width:100%;">
+                <div class="size-block" style="display:grid;gap:6px;">
+                    <div class="size-header-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px;width:100%;">
                         <p id="size-label" style="margin:0;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c58;flex:0 0 auto;">Size</p>
                         <details class="size-guide-inline" id="size-guide-details" style="margin-left:auto;display:flex;justify-content:flex-end;color:#a39d96;">
                             <summary style="list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:0.6rem;line-height:1.2;letter-spacing:0.1em;text-transform:uppercase;color:#a39d96;font-weight:300;">Size guide <span aria-hidden="true" style="font-size:0.9rem;color:#a39d96;line-height:1;">↗</span></summary>
@@ -539,9 +539,14 @@
 
             const mainImage = document.getElementById('main-image');
             const mainImageWrap = document.getElementById('main-image-wrap');
+            const imageCounter = document.getElementById('image-counter');
             const thumbRow = document.getElementById('thumbnail-row');
             const colorOptions = document.getElementById('color-options');
             const selectedColorLabel = document.getElementById('selected-color-label');
+
+            if (mainImageWrap && imageCounter && imageCounter.parentElement !== mainImageWrap) {
+                mainImageWrap.appendChild(imageCounter);
+            }
 
             if (mainImage) {
                 mainImage.style.objectFit = 'contain';
@@ -734,20 +739,31 @@
                 return [firstCollage, secondCollage].filter(Boolean);
             }
 
+            function updateImageCounter(index, total) {
+                if (!imageCounter) return;
+                const safeTotal = Number(total) || 0;
+                const safeIndex = Math.max(0, Number(index) || 0);
+
+                if (safeTotal <= 1) {
+                    imageCounter.textContent = '';
+                    imageCounter.hidden = true;
+                    return;
+                }
+
+                imageCounter.hidden = false;
+                imageCounter.textContent = `${safeIndex + 1}/${safeTotal}`;
+            }
+
             function setMainImage(src, thumbButton, imageIndex = 0) {
                 mainImage.src = src;
                 clearImageZoom();
                 currentImageIndex = imageIndex;
                 document.querySelectorAll('.thumb').forEach((thumb) => thumb.classList.remove('active'));
                 if (thumbButton) thumbButton.classList.add('active');
-
-                // Update active dot and thumbnail states from the canonical index.
-                document.querySelectorAll('.dot').forEach((dot, i) => {
-                    dot.classList.toggle('active', i === imageIndex);
-                });
                 document.querySelectorAll('.thumb').forEach((thumb, i) => {
                     thumb.classList.toggle('active', i === imageIndex);
                 });
+                updateImageCounter(currentImageIndex, activeGalleryImages.length);
             }
 
             let isSwipeAnimating = false;
@@ -799,8 +815,6 @@
 
             function renderGalleryFrames(frames) {
                 thumbRow.innerHTML = '';
-                const dotsDiv = document.getElementById('image-dots');
-                dotsDiv.innerHTML = '';
 
                 frames.forEach((src, index) => {
                     const button = document.createElement('button');
@@ -810,17 +824,13 @@
                     button.innerHTML = `<img src="${src}" alt="${product.name} thumbnail ${index + 1}" loading="lazy" decoding="async">`;
                     button.addEventListener('click', () => setMainImage(src, button, index));
                     thumbRow.appendChild(button);
-                    
-                    const dot = document.createElement('span');
-                    dot.className = `dot${index === 0 ? ' active' : ''}`;
-                    dot.addEventListener('click', () => setMainImage(src, button, index));
-                    dotsDiv.appendChild(dot);
                 });
                 currentImageIndex = 0;
                 mainImage.src = frames[0] || '';
                 mainImage.loading = 'eager';
                 mainImage.decoding = 'async';
                 mainImage.alt = selectedColorName ? `${product.name} - ${selectedColorName}` : product.name;
+                updateImageCounter(currentImageIndex, frames.length);
             }
 
             function renderThumbnails(images) {

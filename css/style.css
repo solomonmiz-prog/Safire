@@ -281,15 +281,49 @@ a {
 .product-page {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 22px clamp(16px, 4vw, 44px) 60px;
+    padding: 18px clamp(14px, 3.6vw, 40px) 34px;
     background: #ffffff !important;
     color: var(--text);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+/* Product page typography system */
+.product-header,
+.product-header * ,
+.product-page,
+.product-page * {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+.product-page,
+.product-page p,
+.product-page summary,
+.product-page button,
+.product-page label,
+.product-page span,
+.product-page a,
+.product-page li,
+.product-page td,
+.product-page th {
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+.product-page h1,
+.product-page h2,
+.product-page h3,
+.product-page h4 {
+    font-weight: 300;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
 }
 
 .product-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(310px, 0.9fr);
-    gap: clamp(24px, 4vw, 56px);
+    gap: clamp(20px, 3.4vw, 42px);
     align-items: start;
     background: transparent;
     color: var(--text);
@@ -297,12 +331,13 @@ a {
 
 .media-stack {
     display: grid;
-    gap: 12px;
+    gap: 8px;
+    position: relative;
 }
 
 .main-image-wrap {
     width: 100%;
-    aspect-ratio: 1 / 1.12;
+    aspect-ratio: 1 / 1;
     border-radius: 0;
     overflow: hidden;
     background: #ffffff;
@@ -339,7 +374,7 @@ a {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 80px;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
@@ -383,10 +418,13 @@ a {
 
 .info h1 {
     margin: 0;
-    font-size: clamp(2.2rem, 4vw, 4.1rem);
+    font-size: clamp(1.9rem, 3.4vw, 3.2rem);
     line-height: 0.95;
-    letter-spacing: -0.06em;
+    letter-spacing: 0.45px;
     color: var(--text);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
 }
 
 .info .price {
@@ -394,6 +432,9 @@ a {
     font-size: clamp(1.2rem, 2vw, 1.7rem);
     color: var(--text);
     line-height: 1.2;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.45px;
 }
 
 .info .desc {
@@ -401,6 +442,9 @@ a {
     color: #4f4b46;
     line-height: 1.5;
     font-size: 0.9rem;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3px;
 }
 
 .size-block {
@@ -420,7 +464,7 @@ a {
 .size-header-row p {
     margin: 0;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 300;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text);
@@ -441,7 +485,7 @@ a {
     align-items: center;
     gap: 6px;
     font-size: 0.6rem;
-    line-height: 1.2;
+    font-weight: 300;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #a39d96;
@@ -798,7 +842,7 @@ main.cart-page,
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(110px, 0.7fr);
     gap: 0;
-    margin-top: 14px;
+    margin-top: 12px;
     border: 1px solid rgba(20, 20, 20, 0.14);
     overflow: hidden;
     background: #ffffff;
@@ -807,7 +851,7 @@ main.cart-page,
 .add-btn,
 .checkout-inline-btn {
     width: 100%;
-    min-height: 52px;
+    min-height: 48px;
     border: 0;
     border-radius: 0;
     background: #ffffff;
@@ -829,13 +873,13 @@ main.cart-page,
 
 .frequently-bought {
     max-width: 540px;
-    margin-top: 28px;
-    padding-top: 18px;
+    margin-top: 22px;
+    padding-top: 14px;
     border-top: 1px solid rgba(20, 20, 20, 0.08);
 }
 
 .frequently-bought-label {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -845,7 +889,7 @@ main.cart-page,
 .frequently-bought-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 8px;
 }
 
 .frequently-bought-item {
@@ -932,12 +976,15 @@ main.cart-page,
 .accordion summary {
     list-style: none;
     cursor: pointer;
-    padding: 14px 0;
-    font-weight: 700;
+    padding: 12px 0;
+    font-weight: 300;
     display: flex;
     align-items: center;
     justify-content: space-between;
     color: var(--text);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .accordion summary::-webkit-details-marker {
@@ -958,7 +1005,7 @@ main.cart-page,
 }
 
 .accordion p {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
     color: var(--muted);
     line-height: 1.6;
     white-space: pre-line;
@@ -1006,21 +1053,21 @@ main.cart-page,
     font-weight: 600;
 }
 
-.image-dots {
-    display: flex;
-    gap: 8px;
+.image-counter {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    margin-top: 12px;
-    margin-bottom: 12px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    background: #b8b8b8;
-    border-radius: 50%;
-    transition: background 0.3s;
-    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 0;
+    z-index: 5;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: #5f5c58;
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.55);
 }
 
 #size-guide-text {
@@ -1052,10 +1099,6 @@ main.cart-page,
     font-weight: 700 !important;
 }
 
-.dot.active {
-    background: var(--accent);
-}
-
 .accordion details,
 .accordion summary,
 .accordion p,
@@ -1070,16 +1113,16 @@ main.cart-page,
 
 @media (max-width: 767px) {
     .product-page {
-        padding-top: 14px;
+        padding: 12px 14px 22px;
     }
 
     .product-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
     }
 
     .main-image-wrap {
-        aspect-ratio: 1 / 1.1;
+        aspect-ratio: 1 / 1;
     }
 
     .main-image-wrap.zoom-enabled.zoom-active #main-image {
@@ -1105,6 +1148,6 @@ main.cart-page,
 
     .product-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 36px;
+        gap: 26px;
     }
 }
