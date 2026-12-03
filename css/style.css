@@ -498,6 +498,17 @@ a {
     line-height: 1;
 }
 
+.size-guide-inline summary .size-guide-arrow {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    transform: translateY(-0.02em);
+}
+
 .size-guide-inline summary::-webkit-details-marker {
     display: none;
 }
