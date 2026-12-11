@@ -99,6 +99,32 @@ function saveCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+function showCartStatusMessage(message, type = 'error') {
+    const statusElement = document.getElementById('cart-status');
+    if (!statusElement) return;
+
+    statusElement.style.display = 'block';
+    statusElement.textContent = String(message || '');
+
+    if (type === 'success') {
+        statusElement.style.background = '#eaf7ef';
+        statusElement.style.color = '#1e6b3a';
+        statusElement.style.border = '1px solid #b7e4c7';
+        return;
+    }
+
+    if (type === 'warning') {
+        statusElement.style.background = '#fff6e5';
+        statusElement.style.color = '#8a5a00';
+        statusElement.style.border = '1px solid #ffe0a3';
+        return;
+    }
+
+    statusElement.style.background = '#fdecec';
+    statusElement.style.color = '#8b1f1f';
+    statusElement.style.border = '1px solid #f5b5b5';
+}
+
 function getProductById(productId) {
     const normalizedProductId = normalizeCartValue(productId);
     if (!normalizedProductId) return null;
@@ -470,14 +496,14 @@ async function createStripeCheckoutSession(payload) {
 
         throw lastError || new Error('Checkout failed. Please try again.');
     } catch (error) {
-        alert(error.message || 'Checkout failed. Please try again.');
+        showCartStatusMessage(error.message || 'Checkout failed. Please try again.', 'error');
     }
 }
 
 async function checkout() {
     const cart = getCart();
     if (cart.length === 0) {
-        alert('Your cart is empty.');
+        showCartStatusMessage('Your cart is empty.', 'warning');
         return;
     }
 
@@ -506,14 +532,14 @@ async function checkout() {
     const missingPriceIds = checkoutItems.filter((item) => !item.priceId || item.priceId === 'price_xxxxx');
     if (missingPriceIds.length > 0) {
         const missingNames = missingPriceIds.map((item) => item.productId).join(', ');
-        alert(`Missing Stripe price ID for: ${missingNames}`);
+        showCartStatusMessage(`Missing Stripe price ID for: ${missingNames}`, 'error');
         return;
     }
 
     const invalidPriceIds = checkoutItems.filter((item) => !isValidStripePriceId(item.priceId));
     if (invalidPriceIds.length > 0) {
         const invalidNames = invalidPriceIds.map((item) => `${item.productId} (${item.priceId})`).join(', ');
-        alert(`Invalid Stripe price ID format for: ${invalidNames}`);
+        showCartStatusMessage(`Invalid Stripe price ID format for: ${invalidNames}`, 'error');
         return;
     }
 
@@ -541,17 +567,17 @@ async function directCheckoutProduct(item) {
     const selectedPriceId = getStripePriceId(productId);
 
     if (!productId) {
-        alert('Product not found.');
+        showCartStatusMessage('Product not found.', 'error');
         return;
     }
 
     if (!selectedPriceId || selectedPriceId === 'price_xxxxx') {
-        alert(`Missing Stripe price ID for: ${productId}`);
+        showCartStatusMessage(`Missing Stripe price ID for: ${productId}`, 'error');
         return;
     }
 
     if (!isValidStripePriceId(selectedPriceId)) {
-        alert(`Invalid Stripe price ID format for: ${productId} (${selectedPriceId})`);
+        showCartStatusMessage(`Invalid Stripe price ID format for: ${productId} (${selectedPriceId})`, 'error');
         return;
     }
 
