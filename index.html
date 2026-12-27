@@ -2007,6 +2007,12 @@
             margin-bottom: 4px;
         }
 
+        .product-regular-price {
+            color: #888;
+            font-size: 11px;
+            font-weight: 300;
+        }
+
         .product-actions {
             display: flex;
             gap: 10px;
@@ -6970,9 +6976,10 @@ function renderProducts() {
                 <div class="product-info">
                     <h3><span>${getProductCardTitle(product)}</span>${expressPlusButton}</h3>
                     <div class="product-price-row">
+                        ${product.sampleKey && product.regularPrice > originalPrice ? `<del class="product-regular-price" aria-label="Regular price $${product.regularPrice.toFixed(0)}">$${product.regularPrice.toFixed(0)}</del>` : ''}
                         <div class="product-price">$${originalPrice.toFixed(0)}</div>
                     </div>
-                    ${product.sampleKey ? `<p class="product-price" style="font-size:11px; margin:6px 0;">${product.colors[0].name} / ${product.sampleSize}${product.referencePhoto ? ' · Photo shows black' : ''}</p>` : ''}
+                    ${product.sampleKey ? `<p class="product-price" style="font-size:11px; margin:6px 0;">${product.colors[0].name} / ${product.sampleSize}</p>` : ''}
                     
                     <!-- Color Options -->
                     <div class="color-options">
@@ -7956,7 +7963,7 @@ function getFilterProductSource() {
         const color = (source.colors || []).find((entry) => entry.name.replace(/\s/g, '').toLowerCase() === sample.color.replace(/\s/g, '').toLowerCase())
             || (sample.referencePhoto ? source.colors?.[0] : null);
         if (!color) return null;
-        return { ...source, price: sample.price, sampleKey: sample.key, sampleSize: sample.size,
+        return { ...source, regularPrice: Number(source.price) || 0, price: sample.price, sampleKey: sample.key, sampleSize: sample.size,
             referencePhoto: !!sample.referencePhoto, stock: { [sample.size]: sample.soldOut ? 0 : 1 }, soldOut: !!sample.soldOut,
             selectedColor: 0, colors: [{ ...color, name: sample.color, hex: sample.referencePhoto ? '#888888' : color.hex }] };
     }).filter(Boolean);

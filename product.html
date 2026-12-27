@@ -40,7 +40,7 @@
 
             <div class="info">
                 <h1 id="product-name"></h1>
-                <p class="price" id="product-price"></p>
+                <p class="price"><del id="sample-regular-price" hidden style="color:#888;font-size:0.8em;margin-right:8px;"></del><span id="product-price"></span></p>
                 <p id="sample-sale-discount" hidden style="margin:0;color:#5f5c58;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Sample Sale · 40% Off</p>
                 <p class="desc" id="product-description"></p>
                 <div id="product-meta-row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:-4px;">
@@ -463,6 +463,13 @@
             document.getElementById('sample-sale-discount').hidden = !product.sampleSale;
             const priceElement = document.getElementById('product-price');
             priceElement.textContent = `$${formatPrice(originalPrice)}`;
+            const regularPriceElement = document.getElementById('sample-regular-price');
+            const regularPrice = Number(catalogProduct?.price) || 0;
+            if (product.sampleSale && regularPrice > originalPrice) {
+                regularPriceElement.textContent = `$${formatPrice(regularPrice)}`;
+                regularPriceElement.setAttribute('aria-label', `Regular price $${formatPrice(regularPrice)}`);
+                regularPriceElement.hidden = false;
+            }
 
             // Ensure PDP uses the same canonical price as product cards.
             // Strategy: prefer global `productsData` (used by product cards). If absent,
@@ -502,9 +509,7 @@
                     priceElement.textContent = `$${formatPrice(originalPrice)}`;
                 }
             })();
-            document.getElementById('product-description').textContent = product.samplePhotoMissing
-                ? `${product.description} Sample color: grey. Product photo shows the black colorway.`
-                : product.description;
+            document.getElementById('product-description').textContent = product.description;
 
             const parsedSections = parseProductDetailSections(product.details, product.careInstructions);
             const isWaffleBeanie = String(product.id || product.productId || '').trim() === 'waffle-beanie';
