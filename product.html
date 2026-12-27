@@ -41,6 +41,7 @@
             <div class="info">
                 <h1 id="product-name"></h1>
                 <p class="price" id="product-price"></p>
+                <p id="sample-sale-discount" hidden style="margin:0;color:#5f5c58;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Sample Sale · 40% Off</p>
                 <p class="desc" id="product-description"></p>
                 <div id="product-meta-row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:-4px;">
                     <p class="desc" id="product-gender" style="margin:0;font-weight:600;"></p>
@@ -62,6 +63,7 @@
                     <button class="add-btn" id="add-to-cart-btn">Add to Cart</button>
                     <button class="checkout-inline-btn" id="checkout-inline-btn" type="button">Checkout</button>
                 </div>
+                <div id="cart-status" role="status" style="display:none;margin:12px 0;padding:12px 14px;"></div>
 
                 <div class="accordion" id="product-accordion">
                     <details>
@@ -89,11 +91,13 @@
 
     <script src="https://js.stripe.com/v3/"></script>
     <script src="js/products.js?v=20261120"></script>
-    <script src="js/cart.js?v=20261001"></script>
+    <script src="js/sample-sale.js?v=20261227-4"></script>
+    <script src="js/cart.js?v=20261227-5"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
         const productId = params.get('id');
         const requestedColor = params.get('color');
+        const sampleKey = params.get('sample');
         const normalizedProductId = String(productId || '').trim().toLowerCase();
         const legacyProductIdMap = {
             '22': 'waffle-hoodie',
@@ -133,10 +137,20 @@
             return normalizedProductId;
         })();
 
-        const product = products.find((item) => {
+        const catalogProduct = products.find((item) => {
             const candidates = [item.id, item.productId, item.name].filter((value) => value !== undefined && value !== null);
             return candidates.some((value) => normalizeProductToken(value) === normalizeProductToken(resolvedProductId));
         });
+        const sampleProduct = sampleKey ? getSampleSaleProduct(sampleKey, products) : null;
+        const product = sampleKey
+            ? (sampleProduct && sampleProduct.id === catalogProduct?.id ? sampleProduct : null)
+            : catalogProduct;
+
+        if (sampleKey) {
+            const backLink = document.querySelector('.product-back-link');
+            backLink.href = 'index.html?collection=sample-sale';
+            backLink.textContent = '← Back to sample sale';
+        }
 
         const layout = document.getElementById('product-layout');
         const notFound = document.getElementById('not-found');
@@ -446,6 +460,7 @@
 
             document.title = `${product.name} | SAFIRE`;
             document.getElementById('product-name').textContent = product.name;
+            document.getElementById('sample-sale-discount').hidden = !product.sampleSale;
             const priceElement = document.getElementById('product-price');
             priceElement.textContent = `$${formatPrice(originalPrice)}`;
 
@@ -480,13 +495,16 @@
             }
 
             (async () => {
+                if (product.sampleSale) return;
                 const canonical = await getCanonicalPriceFor(product);
                 if (canonical !== null && Number(canonical) !== Number(originalPrice)) {
                     originalPrice = Number(canonical);
                     priceElement.textContent = `$${formatPrice(originalPrice)}`;
                 }
             })();
-            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-description').textContent = product.samplePhotoMissing
+                ? `${product.description} Sample color: grey. Product photo shows the black colorway.`
+                : product.description;
 
             const parsedSections = parseProductDetailSections(product.details, product.careInstructions);
             const isWaffleBeanie = String(product.id || product.productId || '').trim() === 'waffle-beanie';
@@ -1111,9 +1129,11 @@
                 product.sizes.forEach((size) => {
                     const button = document.createElement('button');
                     button.type = 'button';
-                    button.className = 'size-btn';
+                    button.className = `size-btn${product.sampleSale && !isSoldOut ? ' active' : ''}`;
                     button.textContent = size;
                     button.value = normalizeValue(size);
+                    button.disabled = isSoldOut;
+                    if (product.sampleSale && !isSoldOut) selectedSize = button.value;
                     button.addEventListener('click', () => {
                         sizeGrid.querySelectorAll('.size-btn').forEach((item) => item.classList.remove('active'));
                         button.classList.add('active');
@@ -1159,6 +1179,8 @@
                         name: product.name,
                         color: scopedColor,
                         size: scopedSize,
+                        image: product.sampleSale ? activeImages[0] : '',
+                        sampleKey: product.sampleKey || '',
                         price: originalPrice
                     });
 
@@ -1185,6 +1207,7 @@
                         name: product.name,
                         color: scopedColor,
                         size: scopedSize,
+                        sampleKey: product.sampleKey || '',
                         quantity: 1,
                         price: originalPrice
                     });

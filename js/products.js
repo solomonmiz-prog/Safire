@@ -1541,3 +1541,7 @@ const stripePrices = {
     "waffle-beanie": "price_1UTAX49S93tBM5OXgLXdOdRJ",
     "waffle-barrel": "price_1UTXFO9S93tBM5OXH3SzMFfm"
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { products, stripePrices };
+}

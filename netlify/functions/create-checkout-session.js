@@ -1,4 +1,6 @@
 const Stripe = require("stripe");
+const { stripePrices } = require("../../js/products.js");
+const { getMatchingSampleSaleItem, getSampleSaleStripePriceId } = require("../../js/sample-sale.js");
 
 function getStripeSecretKey() {
   const candidates = [
@@ -108,6 +110,7 @@ exports.handler = async function handler(event) {
         productName: sanitizeVariant(item.name, "Safire Vintage Item"),
         selectedSize: sanitizeVariant(item.size, "default"),
         selectedColor: sanitizeVariant(item.color, "default"),
+        sampleKey: sanitizeVariant(item.sampleKey, ""),
         selectedSizeLabel: sanitizeVariant(item.sizeLabel, sanitizeVariant(item.size, "default").toUpperCase()),
         selectedColorLabel: sanitizeVariant(item.colorLabel, sanitizeVariant(item.color, "default"))
       }));
@@ -131,13 +134,31 @@ exports.handler = async function handler(event) {
       };
     }
 
+    const seenSampleKeys = new Set();
+    for (const item of normalizedItems) {
+      if (!item.sampleKey) continue;
+      const sample = getMatchingSampleSaleItem(item.sampleKey, item.productId, item.selectedColor, item.selectedSize);
+      if (!sample || getSampleSaleStripePriceId(sample, stripePrices) !== item.price) {
+        return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: "Invalid sample sale selection." }) };
+      }
+      if (sample.soldOut) {
+        return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: "A sample in your bag is sold out. Please remove it to continue." }) };
+      }
+      if (item.quantity !== 1 || seenSampleKeys.has(item.sampleKey)) {
+        return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: "Only one of each sample can be purchased per checkout." }) };
+      }
+      seenSampleKeys.add(item.sampleKey);
+      item.sample = sample;
+    }
+
     const firstItem = normalizedItems[0];
     const compactItems = normalizedItems.map((item) => ({
       id: item.productId,
       n: item.productName,
       q: item.quantity,
       s: item.selectedSizeLabel,
-      c: item.selectedColorLabel
+      c: item.selectedColorLabel,
+      ...(item.sampleKey ? { sample: item.sampleKey } : {})
     }));
 
     const variantMap = sanitizeMetadataValue(JSON.stringify(compactItems), "[]");
@@ -164,21 +185,28 @@ exports.handler = async function handler(event) {
         if (!currency || !Number.isInteger(unitAmount)) {
           throw new Error(`Price ${item.price} is missing currency or unit amount.`);
         }
+        if (item.sample && currency.toLowerCase() !== "usd") {
+          throw new Error("Sample sale pricing is only available in USD.");
+        }
+        if (item.sample && item.price !== stripePrices[item.sample.productId] && unitAmount !== item.sample.price * 100) {
+          throw new Error("Sample sale Stripe price does not match the advertised amount.");
+        }
 
         return {
           quantity: item.quantity,
           price_data: {
             currency,
-            unit_amount: Number(unitAmount || 0),
+            unit_amount: item.sample ? item.sample.price * 100 : Number(unitAmount || 0),
             product_data: {
-              name: item.productName || productName,
+              name: `${item.productName || productName}${item.sample ? " (Sample Sale)" : ""}`,
               description: `Size: ${item.selectedSizeLabel}\nColor: ${item.selectedColorLabel}`,
               metadata: {
                 product_id: item.productId,
                 item_name: item.productName,
                 size: item.selectedSizeLabel,
                 color: item.selectedColorLabel,
-                color_key: item.selectedColor
+                color_key: item.selectedColor,
+                ...(item.sample ? { sample_key: item.sampleKey } : {})
               }
             }
           }
@@ -227,7 +255,8 @@ exports.handler = async function handler(event) {
       headers: corsHeaders,
       body: JSON.stringify({
         sessionId: session.id,
-        url: session.url
+        url: session.url,
+        samplePricingVersion: 3
       })
     };
   } catch (error) {

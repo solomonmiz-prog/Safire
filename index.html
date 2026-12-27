@@ -5008,6 +5008,7 @@
         </div>
     </div>
     <div class="hero-collection-wrap" id="hero-collection-wrap">
+        <button class="hero-collection-trigger" id="sample-sale-trigger" type="button">SAMPLE SALE · 40% OFF</button>
         <button class="hero-collection-trigger" id="hero-collection-trigger" type="button" aria-expanded="false" aria-controls="hero-collection-menu">See Collection</button>
         <div class="hero-collection-menu" id="hero-collection-menu">
             <button type="button" class="hero-collection-option" data-hero-collection="bestsellers">Bestsellers</button>
@@ -5536,6 +5537,7 @@
     <p id="footer-contact-info" style="display: none; margin-top: 10px; color: #000000; font-size: 14px;">Email: safireorders@gmail.com</p>
 </footer>
 
+<script src="js/sample-sale.js?v=20261227-4"></script>
 <script>
 // Product Data (only two items shown)
 const productsData = [
@@ -6709,7 +6711,8 @@ function findProductForCartItem(item) {
 function normalizeCartRegularPrices(items) {
     return (Array.isArray(items) ? items : []).map((item) => {
         const matchedProduct = findProductForCartItem(item);
-        const normalizedPrice = matchedProduct
+        const sample = getMatchingSampleSaleItem(item.sampleKey, item.productId, item.color, item.size);
+        const normalizedPrice = sample ? sample.price : matchedProduct
             ? (Number(matchedProduct.price) || 0)
             : (Number(item.price) || 0);
 
@@ -6775,7 +6778,7 @@ const DESKTOP_MEDIA_QUERY = '(min-width: 900px)';
 let currentPage = 1;
 
 function getProductsPerPage() {
-    return 8;
+    return activeHeroCollection === 'sample-sale' ? 10 : 8;
 }
 
 function getColorPreviewLimit() {
@@ -6892,7 +6895,7 @@ function renderProducts() {
         'varsity-jacket': 17
     };
 
-    const sortedProducts = [...filteredProducts].sort((a, b) => {
+    const sortedProducts = activeHeroCollection === 'sample-sale' ? [...filteredProducts] : [...filteredProducts].sort((a, b) => {
         const orderA = featuredOrder[a.productId] || 999;
         const orderB = featuredOrder[b.productId] || 999;
         if (orderA !== orderB) return orderA - orderB;
@@ -6913,7 +6916,7 @@ function renderProducts() {
         const lowStockSizes = Object.keys(product.stock || {}).filter(size => (Number(product.stock[size]) || 0) > 0 && (Number(product.stock[size]) || 0) < 3);
         const stockBadge = isSoldOut
             ? '<div class="stock-badge sold-out">Sold Out</div>'
-            : (lowStockSizes.length > 0 ? `<div class="stock-badge">Only ${lowStockSizes.map(size => (Number(product.stock[size]) || 0) + ' ' + size).join(', ')} left!</div>` : '');
+            : (!product.sampleKey && lowStockSizes.length > 0 ? `<div class="stock-badge">Only ${lowStockSizes.map(size => (Number(product.stock[size]) || 0) + ' ' + size).join(', ')} left!</div>` : '');
         
         // Determine which images to use based on selected color
         let currentImage1, currentImage2;
@@ -6934,10 +6937,14 @@ function renderProducts() {
         const previewLimit = getColorPreviewLimit();
         const visibleColors = Array.isArray(product.colors) ? product.colors.slice(0, previewLimit) : [];
         const remainingColors = Array.isArray(product.colors) ? Math.max(0, product.colors.length - visibleColors.length) : 0;
-        const expressPlusButton = `<button class="name-express-btn" type="button" aria-label="Express checkout" title="Express Checkout" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="return handleExpressButtonClick(event, ${product.id})">+</button>`;
+        const expressPlusButton = product.sampleKey
+            ? `<button class="name-express-btn" type="button" aria-label="View sample" title="View sample" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation(); window.location.href='product.html?id=${encodeURIComponent(product.productId)}&amp;sample=${encodeURIComponent(product.sampleKey)}'">+</button>`
+            : `<button class="name-express-btn" type="button" aria-label="Express checkout" title="Express Checkout" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="return handleExpressButtonClick(event, ${product.id})">+</button>`;
         // Add product badges based on product type
         let productBadges = '';
-        if (product.id === 1) {
+        if (product.sampleKey) {
+            productBadges = '<div class="product-badge bestseller">40% OFF</div>';
+        } else if (product.id === 1) {
             productBadges = '<div class="product-badge essentials">Everyday Fabric</div>';
         } else if (product.id === 2) {
             productBadges = '<div class="product-badge limited">Limited Drop</div>';
@@ -6950,7 +6957,7 @@ function renderProducts() {
 
         const isWaffleBeanieCard = product.productId === 'waffle-beanie';
         const productHTML = `
-            <div class="product${isSoldOut ? ' sold-out-card' : ''}" data-product-id="${encodeURIComponent(product.productId)}">
+            <div class="product${isSoldOut ? ' sold-out-card' : ''}" data-product-id="${encodeURIComponent(product.productId)}"${product.sampleKey ? ` data-sample-key="${encodeURIComponent(product.sampleKey)}"` : ''}>
                 <div class="product-image-container">
                     ${productBadges}
                     ${stockBadge}
@@ -6965,13 +6972,14 @@ function renderProducts() {
                     <div class="product-price-row">
                         <div class="product-price">$${originalPrice.toFixed(0)}</div>
                     </div>
+                    ${product.sampleKey ? `<p class="product-price" style="font-size:11px; margin:6px 0;">${product.colors[0].name} / ${product.sampleSize}${product.referencePhoto ? ' · Photo shows black' : ''}</p>` : ''}
                     
                     <!-- Color Options -->
                     <div class="color-options">
                         ${product.colors ? (() => {
                             let html = visibleColors.map((color, index) => {
                                 const isNew = !!color.isNew;
-                                return `<div class="color-circle ${isNew ? 'new-color' : ''} ${index === (product.selectedColor !== undefined ? product.selectedColor : 0) ? 'active' : ''}" style="background-color: ${color.hex}" onclick="event.stopPropagation(); selectColor(this, ${product.id}, ${index})" title="${color.name}${isNew ? ' - New' : ''}"></div>`;
+                                return `<div class="color-circle ${isNew ? 'new-color' : ''} ${index === (product.selectedColor !== undefined ? product.selectedColor : 0) ? 'active' : ''}" style="background-color: ${color.hex}" ${product.sampleKey ? '' : `onclick="event.stopPropagation(); selectColor(this, ${product.id}, ${index})"`} title="${color.name}${isNew ? ' - New' : ''}"></div>`;
                             }).join('');
 
                             if (remainingColors > 0) {
@@ -7892,7 +7900,7 @@ function restoreFilterState() {
         activeQuickCategory = nextQuickCategory || 'all';
 
         const nextHeroCollection = String(state.heroCollection || 'all');
-        const allowedHeroCollections = new Set(['all', 'bestsellers', 'new-arrivals']);
+        const allowedHeroCollections = new Set(['all', 'bestsellers', 'new-arrivals', 'sample-sale']);
         activeHeroCollection = allowedHeroCollections.has(nextHeroCollection) ? nextHeroCollection : 'all';
     } catch (_error) {
         // Ignore malformed stored state.
@@ -7936,7 +7944,22 @@ function matchesHeroCollection(product, heroCollection) {
     if (!heroCollection || heroCollection === 'all') return true;
     if (heroCollection === 'bestsellers') return isHeroBestseller(product);
     if (heroCollection === 'new-arrivals') return isHeroNewArrival(product);
+    if (heroCollection === 'sample-sale') return !!product.sampleKey;
     return true;
+}
+
+function getFilterProductSource() {
+    if (activeHeroCollection !== 'sample-sale') return visibleProductsData;
+    return sampleSaleItems.map((sample) => {
+        const source = visibleProductsData.find((product) => product.productId === sample.productId);
+        if (!source) return null;
+        const color = (source.colors || []).find((entry) => entry.name.replace(/\s/g, '').toLowerCase() === sample.color.replace(/\s/g, '').toLowerCase())
+            || (sample.referencePhoto ? source.colors?.[0] : null);
+        if (!color) return null;
+        return { ...source, price: sample.price, sampleKey: sample.key, sampleSize: sample.size,
+            referencePhoto: !!sample.referencePhoto, stock: { [sample.size]: sample.soldOut ? 0 : 1 }, soldOut: !!sample.soldOut,
+            selectedColor: 0, colors: [{ ...color, name: sample.color, hex: sample.referencePhoto ? '#888888' : color.hex }] };
+    }).filter(Boolean);
 }
 
 function updateQuickCategoryState() {
@@ -8254,7 +8277,7 @@ function updateFilterOptionCounts() {
                 [config.key]: Array.from(new Set([...(activeFilters[config.key] || []), optionValue]))
             };
 
-            const matchCount = visibleProductsData.filter((product) => productMatchesActiveFilters(product, scopedFilters)).length;
+            const matchCount = getFilterProductSource().filter((product) => productMatchesActiveFilters(product, scopedFilters)).length;
             const countEl = input.closest('label')?.querySelector('.filter-option-count');
             if (countEl) countEl.textContent = String(matchCount);
         });
@@ -8282,7 +8305,8 @@ function updateFilterSummaryText(totalMatches) {
 
     const heroCollectionSummaryMap = {
         'bestsellers': 'BESTSELLERS',
-        'new-arrivals': 'NEW ARRIVALS'
+        'new-arrivals': 'NEW ARRIVALS',
+        'sample-sale': 'SAMPLE SALE · 40% OFF'
     };
 
     if (summaryEl) {
@@ -8330,7 +8354,8 @@ function updateActiveFilterChips() {
     if (activeHeroCollection !== 'all') {
         const labelMap = {
             'bestsellers': 'Collection: Bestsellers',
-            'new-arrivals': 'Collection: New Arrivals'
+            'new-arrivals': 'Collection: New Arrivals',
+            'sample-sale': 'Collection: Sample Sale'
         };
         chips.push({ group: 'heroCollection', value: activeHeroCollection, label: labelMap[activeHeroCollection] || 'Collection' });
     }
@@ -8390,9 +8415,20 @@ function updateHeroCollectionState() {
 
 function initHeroCollectionFilter() {
     const trigger = document.getElementById('hero-collection-trigger');
+    const sampleTrigger = document.getElementById('sample-sale-trigger');
     const menu = document.getElementById('hero-collection-menu');
     const wrap = document.getElementById('hero-collection-wrap');
     if (!trigger || !menu || !wrap) return;
+
+    sampleTrigger?.addEventListener('click', () => {
+        resetNonCategoryFilters();
+        activeQuickCategory = 'all';
+        activeHeroCollection = 'sample-sale';
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        applyFilters();
+        document.querySelector('.filters-toggle-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     trigger.addEventListener('click', (event) => {
         event.stopPropagation();
@@ -8421,7 +8457,7 @@ function initHeroCollectionFilter() {
 function applyFilters() {
     const activeFilters = collectActiveFilters();
 
-    filteredProducts = visibleProductsData.filter((product) => productMatchesActiveFilters(product, activeFilters));
+    filteredProducts = getFilterProductSource().filter((product) => productMatchesActiveFilters(product, activeFilters));
 
     currentPage = 1;
     renderProducts();
@@ -8453,6 +8489,11 @@ updatePriceRangeDisplay();
 initializeFilterOptionLabels();
 initHeroCollectionFilter();
 restoreFilterState();
+if (new URLSearchParams(window.location.search).get('collection') === 'sample-sale') {
+    resetNonCategoryFilters();
+    activeQuickCategory = 'all';
+    activeHeroCollection = 'sample-sale';
+}
 applyFilters();
 updateCartDisplay();
 updateWishlistDisplay();
@@ -9194,7 +9235,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const encodedProductId = String(productCard.getAttribute('data-product-id') || '').trim();
             if (!encodedProductId) return;
-            window.location.href = `product.html?id=${encodedProductId}`;
+            const sampleKey = productCard.getAttribute('data-sample-key');
+            window.location.href = `product.html?id=${encodedProductId}${sampleKey ? `&sample=${sampleKey}` : ''}`;
         });
     }
 

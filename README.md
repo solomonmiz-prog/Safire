@@ -25,3 +25,9 @@ streetwear clothing brand
 	http://localhost:4242
 
 Checkout now creates one Stripe Checkout Session for the full cart total and the frontend redirects with Stripe.js `redirectToCheckout({ sessionId })`.
+
+## Marking a sample sold out
+
+Sample inventory is not tracked automatically. After a sample sells, add `soldOut: true` to that sample's entry in `js/sample-sale.js`. For example, add it to the `mesh-black` entry to mark the black medium mesh sample sold out. Increase the `js/sample-sale.js?v=...` version in `index.html`, `product.html`, and `cart.html` so browsers load the update, then deploy both the storefront and the Netlify checkout function.
+
+The site shows a sold-out badge and blocks new checkouts after the updated frontend and checkout backend are deployed. Samples are limited to one per variant in each checkout. This does not reserve stock across customers or cancel existing Stripe sessions, so simultaneous shoppers can still buy the same sample until inventory is managed by a shared service.

@@ -57,18 +57,22 @@ function getCart() {
                 const normalizedProductId = normalizeCartValue(item.productId || item.id);
                 const matchedProduct = getProductById(normalizedProductId) || getProductByName(item.name);
                 const canonicalProductId = normalizeCartValue(matchedProduct?.id || matchedProduct?.productId || normalizedProductId);
-                const normalizedPrice = getCanonicalProductPrice(canonicalProductId) || (matchedProduct ? (Number(matchedProduct.price) || 0) : (Number(item.price) || 0));
+                const sampleKey = String(item.sampleKey || '').trim();
+                const sample = typeof getMatchingSampleSaleItem === 'function'
+                    ? getMatchingSampleSaleItem(sampleKey, canonicalProductId, item.color, item.size) : null;
+                const normalizedPrice = sample ? sample.price : (getCanonicalProductPrice(canonicalProductId) || (matchedProduct ? (Number(matchedProduct.price) || 0) : (Number(item.price) || 0)));
 
                 const selectedImage = String(item.image || item.images?.[0] || '').trim();
                 const resolvedImage = getColorwayImage(matchedProduct, item.color) || selectedImage || matchedProduct?.images?.[0] || matchedProduct?.colorways?.[0]?.images?.[0] || '';
 
                 return {
                     productId: canonicalProductId,
+                    sampleKey,
                     name: item.name || matchedProduct?.name || 'Item',
                     color: normalizeCartColor(item.color),
                     size: normalizeCartValue(item.size),
                     price: normalizedPrice,
-                    quantity: Math.max(1, Number(item.quantity) || 1),
+                    quantity: sample ? 1 : Math.max(1, Number(item.quantity) || 1),
                     image: resolvedImage
                 };
             })
@@ -169,6 +173,7 @@ function getColorwayImage(product, colorName) {
     });
 
     if (colorwayMatch?.images?.[0]) return colorwayMatch.images[0];
+    if (normalizedColor) return '';
     if (product.images?.[0]) return product.images[0];
     return '';
 }
@@ -215,27 +220,32 @@ function updateCartCount() {
 function addToCart(item) {
     const cart = getCart();
     const productMatch = getProductById(item.productId || item.id);
-    const regularPrice = productMatch ? Number(productMatch.price) || 0 : Number(item.price) || 0;
+    const sampleKey = String(item.sampleKey || '').trim();
+    const sample = typeof getMatchingSampleSaleItem === 'function'
+        ? getMatchingSampleSaleItem(sampleKey, item.productId, item.color, item.size) : null;
+    const regularPrice = sample ? sample.price : (productMatch ? Number(productMatch.price) || 0 : Number(item.price) || 0);
 
     const normalizedItem = {
         productId: normalizeCartValue(item.productId),
+        sampleKey,
         name: item.name,
         color: normalizeCartColor(item.color),
         size: normalizeCartValue(item.size),
         price: regularPrice,
         quantity: 1,
-        image: getColorwayImage(productMatch, item.color) || String(item.image || item.images?.[0] || '').trim() || productMatch?.images?.[0] || productMatch?.colorways?.[0]?.images?.[0] || ''
+        image: (sample && String(item.image || '').trim()) || getColorwayImage(productMatch, item.color) || String(item.image || item.images?.[0] || '').trim() || productMatch?.images?.[0] || productMatch?.colorways?.[0]?.images?.[0] || ''
     };
 
     const existingIndex = cart.findIndex((entry) => (
         normalizeCartValue(entry.productId) === normalizedItem.productId
+        && String(entry.sampleKey || '') === normalizedItem.sampleKey
         && normalizeCartColor(entry.color) === normalizedItem.color
         && normalizeCartValue(entry.size) === normalizedItem.size
     ));
 
-    if (existingIndex >= 0) {
+    if (existingIndex >= 0 && !sample) {
         cart[existingIndex].quantity = (Number(cart[existingIndex].quantity) || 1) + 1;
-    } else {
+    } else if (existingIndex < 0) {
         cart.push(normalizedItem);
     }
 
@@ -260,7 +270,7 @@ function updateCartItemQuantity(index, delta) {
     if (nextQuantity <= 0) {
         cart.splice(index, 1);
     } else {
-        cart[index].quantity = nextQuantity;
+        cart[index].quantity = cart[index].sampleKey ? Math.min(1, nextQuantity) : nextQuantity;
     }
 
     saveCart(cart);
@@ -394,7 +404,7 @@ function renderCart() {
             || product?.images?.[0]
             || 'images/favicon-diamond.svg';
 
-        const unitPrice = Number(product?.price) || Number(item.price) || 0;
+        const unitPrice = Number(item.price) || Number(product?.price) || 0;
         const quantity = Math.max(1, Number(item.quantity) || 1);
         const lineTotal = unitPrice * quantity;
         total += lineTotal;
@@ -408,7 +418,7 @@ function renderCart() {
                 </div>
                 <div class="cart-item-copy">
                     <h3>${item.name}</h3>
-                    <p class="cart-meta-value">${colorLabel} / ${sizeLabel}</p>
+                    <p class="cart-meta-value">${colorLabel} / ${sizeLabel}${item.sampleKey ? ' · Sample Sale' : ''}</p>
                     <p class="cart-item-price">
                         <span class="cart-item-price-row">
                             <span class="cart-item-price-current">$${lineTotal.toFixed(0)}</span>
@@ -418,7 +428,7 @@ function renderCart() {
                         <div class="qty-picker" aria-label="Quantity selector">
                             <button type="button" class="qty-btn" onclick="updateCartItemQuantity(${index}, -1)" aria-label="Decrease quantity">−</button>
                             <span class="qty-value">${quantity}</span>
-                            <button type="button" class="qty-btn" onclick="updateCartItemQuantity(${index}, 1)" aria-label="Increase quantity">+</button>
+                            <button type="button" class="qty-btn" onclick="updateCartItemQuantity(${index}, 1)" aria-label="Increase quantity" ${item.sampleKey ? 'disabled' : ''}>+</button>
                         </div>
                         <button type="button" class="remove-btn" onclick="removeCartItem(${index})">Remove</button>
                     </div>
@@ -449,7 +459,7 @@ async function createStripeCheckoutSession(payload) {
         const remoteCheckoutEndpoint = 'https://safire1.netlify.app/.netlify/functions/create-checkout-session';
         const candidateEndpoints = isLocalCheckout
             ? [localCheckoutEndpoint, remoteCheckoutEndpoint]
-            : [remoteCheckoutEndpoint, localCheckoutEndpoint];
+            : [remoteCheckoutEndpoint];
 
         let lastError = null;
 
@@ -465,9 +475,6 @@ async function createStripeCheckoutSession(payload) {
 
                 const rawResponseText = await response.text();
                 const contentType = response.headers.get('content-type') || '';
-                console.log('checkout status:', response.status, 'url:', checkoutEndpoint, 'content-type:', contentType);
-                console.log(rawResponseText);
-
                 let data;
                 try {
                     data = JSON.parse(rawResponseText);
@@ -477,6 +484,11 @@ async function createStripeCheckoutSession(payload) {
 
                 if (!response.ok || (!data.url && !data.sessionId)) {
                     throw new Error(data.error || 'Failed to create checkout session.');
+                }
+
+                const requestedItems = Array.isArray(payload.items) ? payload.items : [payload];
+                if (requestedItems.some((item) => item.sampleKey) && data.samplePricingVersion !== 3) {
+                    throw new Error('Sample sale checkout is temporarily unavailable. Please try again later.');
                 }
 
                 if (data.url) {
@@ -507,6 +519,16 @@ async function checkout() {
         return;
     }
 
+    if (cart.some((item) => item.sampleKey && !getMatchingSampleSaleItem(item.sampleKey, item.productId, item.color, item.size))) {
+        showCartStatusMessage('A sample sale selection is invalid. Please remove it and select it again.', 'error');
+        return;
+    }
+
+    if (cart.some((item) => item.sampleKey && getMatchingSampleSaleItem(item.sampleKey, item.productId, item.color, item.size)?.soldOut)) {
+        showCartStatusMessage('A sample in your bag is sold out. Please remove it to continue.', 'error');
+        return;
+    }
+
     const checkoutItems = cart.map((item) => {
         const productId = normalizeCartValue(item.productId);
         const matchedProduct = getProductById(productId);
@@ -515,7 +537,8 @@ async function checkout() {
         const selectedColor = normalizeCartColor(item.color || 'default');
         const selectedSizeLabel = sanitizeCheckoutString(selectedSize.toUpperCase(), 40);
         const selectedColorLabel = sanitizeCheckoutString(formatCartColorLabel(selectedColor), 80);
-        const selectedPriceId = getStripePriceId(productId);
+        const sample = item.sampleKey ? getMatchingSampleSaleItem(item.sampleKey, productId, selectedColor, selectedSize) : null;
+        const selectedPriceId = sample ? getSampleSaleStripePriceId(sample, stripePrices) : getStripePriceId(productId);
 
         return {
             productId,
@@ -524,6 +547,7 @@ async function checkout() {
             quantity: Math.max(1, Number(item.quantity) || 1),
             size: selectedSize,
             color: selectedColor,
+            sampleKey: item.sampleKey || '',
             sizeLabel: selectedSizeLabel,
             colorLabel: selectedColorLabel
         };
@@ -551,6 +575,7 @@ async function checkout() {
             quantity: checkoutItems[0].quantity,
             size: checkoutItems[0].size,
             color: checkoutItems[0].color,
+            sampleKey: checkoutItems[0].sampleKey,
             sizeLabel: checkoutItems[0].sizeLabel,
             colorLabel: checkoutItems[0].colorLabel
         }
@@ -564,7 +589,18 @@ async function directCheckoutProduct(item) {
     const product = getProductById(productId);
     const selectedSize = normalizeCartValue(item.size || 'default');
     const selectedColor = normalizeCartColor(item.color || 'default');
-    const selectedPriceId = getStripePriceId(productId);
+    const sample = item.sampleKey ? getMatchingSampleSaleItem(item.sampleKey, productId, selectedColor, selectedSize) : null;
+    const selectedPriceId = sample ? getSampleSaleStripePriceId(sample, stripePrices) : getStripePriceId(productId);
+
+    if (item.sampleKey && !sample) {
+        showCartStatusMessage('This sample sale selection is invalid. Please select it again.', 'error');
+        return;
+    }
+
+    if (sample?.soldOut) {
+        showCartStatusMessage('This sample is sold out.', 'error');
+        return;
+    }
 
     if (!productId) {
         showCartStatusMessage('Product not found.', 'error');
@@ -588,6 +624,7 @@ async function directCheckoutProduct(item) {
         quantity: Math.max(1, Number(item.quantity) || 1),
         size: selectedSize,
         color: selectedColor,
+        sampleKey: item.sampleKey || '',
         sizeLabel: sanitizeCheckoutString(selectedSize.toUpperCase(), 40),
         colorLabel: sanitizeCheckoutString(formatCartColorLabel(selectedColor), 80)
     };
