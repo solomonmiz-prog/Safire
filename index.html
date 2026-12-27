@@ -481,6 +481,38 @@
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
         }
 
+        #sample-sale-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 11px 14px 11px 18px;
+            border: 1px solid #b51d2d;
+            background: #b51d2d;
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 0.8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        }
+
+        #sample-sale-trigger:hover {
+            border-color: #941522;
+            background: #941522;
+        }
+
+        #sample-sale-trigger:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .hero-sale-discount {
+            padding: 6px 8px;
+            background: #fff;
+            color: #a71928;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+        }
+
         .hero-collection-menu {
             display: none;
             flex-direction: column;
@@ -5014,7 +5046,7 @@
         </div>
     </div>
     <div class="hero-collection-wrap" id="hero-collection-wrap">
-        <button class="hero-collection-trigger" id="sample-sale-trigger" type="button">SAMPLE SALE · 40% OFF</button>
+        <button class="hero-collection-trigger" id="sample-sale-trigger" type="button"><span>Sample Sale</span><span class="hero-sale-discount">40% Off</span><span aria-hidden="true">↗</span></button>
         <button class="hero-collection-trigger" id="hero-collection-trigger" type="button" aria-expanded="false" aria-controls="hero-collection-menu">See Collection</button>
         <div class="hero-collection-menu" id="hero-collection-menu">
             <button type="button" class="hero-collection-option" data-hero-collection="bestsellers">Bestsellers</button>
@@ -6976,8 +7008,8 @@ function renderProducts() {
                 <div class="product-info">
                     <h3><span>${getProductCardTitle(product)}</span>${expressPlusButton}</h3>
                     <div class="product-price-row">
-                        ${product.sampleKey && product.regularPrice > originalPrice ? `<del class="product-regular-price" aria-label="Regular price $${product.regularPrice.toFixed(0)}">$${product.regularPrice.toFixed(0)}</del>` : ''}
                         <div class="product-price">$${originalPrice.toFixed(0)}</div>
+                        ${product.sampleKey && product.regularPrice > originalPrice ? `<del class="product-regular-price" aria-label="Regular price $${product.regularPrice.toFixed(0)}">$${product.regularPrice.toFixed(0)}</del>` : ''}
                     </div>
                     ${product.sampleKey ? `<p class="product-price" style="font-size:11px; margin:6px 0;">${product.colors[0].name} / ${product.sampleSize}</p>` : ''}
                     
