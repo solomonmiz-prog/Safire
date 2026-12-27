@@ -877,6 +877,15 @@ main.cart-page,
     border-right: 1px solid rgba(20, 20, 20, 0.14);
 }
 
+.cart-page .cart-summary > .add-btn {
+    border: 1px solid #2a2724;
+}
+
+.cart-page .cart-summary > .add-btn:focus-visible {
+    outline: 2px solid #2a2724;
+    outline-offset: 3px;
+}
+
 .checkout-inline-btn {
     background: #ffffff;
     color: #5f5c58;
