@@ -91,7 +91,7 @@
 
     <script src="https://js.stripe.com/v3/"></script>
     <script src="js/products.js?v=20261120"></script>
-    <script src="js/sample-sale.js?v=20261227-5"></script>
+    <script src="js/sample-sale.js?v=20261227-6"></script>
     <script src="js/cart.js?v=20261227-5"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
@@ -1088,9 +1088,10 @@
             const sizeLabel = document.getElementById('size-label');
             const sizeGrid = document.getElementById('size-grid');
             const isSoldOut = isProductSoldOut(product);
+            const soldLabel = product.sampleSale ? 'Sold' : 'Sold Out';
 
             if (addToCartButton) {
-                addToCartButton.textContent = isSoldOut ? 'Sold Out' : 'Add to Cart';
+                addToCartButton.textContent = isSoldOut ? soldLabel : 'Add to Cart';
                 addToCartButton.disabled = isSoldOut;
                 if (isSoldOut) {
                     addToCartButton.classList.add('disabled');
@@ -1162,7 +1163,7 @@
 
             document.querySelectorAll('.add-btn').forEach((button) => {
                 const cleanButton = button.cloneNode(true);
-                cleanButton.textContent = isSoldOut ? 'Sold Out' : 'Add to Cart';
+                cleanButton.textContent = isSoldOut ? soldLabel : 'Add to Cart';
                 cleanButton.disabled = isSoldOut;
                 if (isSoldOut) cleanButton.classList.add('disabled');
                 button.replaceWith(cleanButton);

@@ -2,9 +2,11 @@
 // To mark a sample sold out manually, add soldOut: true to its entry and deploy the site and checkout function.
 const sampleSaleItems = [
     { key: 'script-sweats-grey', productId: 'safire-sweatpants', color: 'Light Grey', size: 'S', price: 30 },
-    { key: 'script-zip-grey', productId: 'script-zip-hoodie', color: 'Light Grey', size: 'M', price: 36 },
+    { key: 'script-zip-grey', productId: 'script-zip-hoodie', color: 'Light Grey', size: 'M', price: 36, soldOut: true },
+    { key: 'script-zip-black', productId: 'script-zip-hoodie', color: 'Black', size: 'L', price: 36 },
+    { key: 'script-sweats-black', productId: 'safire-sweatpants', color: 'Black', size: 'M', price: 30 },
     { key: 'script-sweats-blue', productId: 'safire-sweatpants', color: 'Haze Blue', size: 'S', price: 30 },
-    { key: 'waffle-hoodie-black', productId: 'waffle-hoodie', color: 'Black', size: 'L', price: 36 },
+    { key: 'waffle-hoodie-black', productId: 'waffle-hoodie', color: 'Black', size: 'L', price: 36, soldOut: true },
     { key: 'wavy-grid-black', productId: 'oversized-wavy-grid-tshirt', color: 'Black', size: 'XL', price: 24 },
     { key: 'vintage-grey', productId: 'vintage-crewneck', color: 'Dark Grey', size: 'S', price: 36 },
     { key: 'signature-stitch-grey', productId: 'signature-stitch-hoodie', color: 'Light Gray', size: 'S', price: 36 },

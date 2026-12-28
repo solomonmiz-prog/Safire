@@ -1877,11 +1877,24 @@
         }
 
         .stock-badge.sold-out {
-            background: rgba(32, 32, 32, 0.96);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.38);
+            top: 50%;
+            right: auto;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: auto;
+            padding: 4px 8px;
+            background: rgba(225, 225, 225, 0.8);
+            color: #111;
+            text-shadow: none;
+            border: 0;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 400;
+            text-align: center;
+            text-transform: uppercase;
             letter-spacing: 0.12em;
             animation: none;
+            pointer-events: none;
         }
 
         .product.sold-out-card .image-swap img {
@@ -5575,7 +5588,7 @@
     <p id="footer-contact-info" style="display: none; margin-top: 10px; color: #000000; font-size: 14px;">Email: safireorders@gmail.com</p>
 </footer>
 
-<script src="js/sample-sale.js?v=20261227-5"></script>
+<script src="js/sample-sale.js?v=20261227-6"></script>
 <script>
 // Product Data (only two items shown)
 const productsData = [
@@ -6953,7 +6966,7 @@ function renderProducts() {
         // Check for low stock (less than 3 items in any size)
         const lowStockSizes = Object.keys(product.stock || {}).filter(size => (Number(product.stock[size]) || 0) > 0 && (Number(product.stock[size]) || 0) < 3);
         const stockBadge = isSoldOut
-            ? '<div class="stock-badge sold-out">Sold Out</div>'
+            ? `<div class="stock-badge sold-out">${product.sampleKey ? 'Sold' : 'Sold Out'}</div>`
             : (!product.sampleKey && lowStockSizes.length > 0 ? `<div class="stock-badge">Only ${lowStockSizes.map(size => (Number(product.stock[size]) || 0) + ' ' + size).join(', ')} left!</div>` : '');
         
         // Determine which images to use based on selected color
