@@ -3,7 +3,7 @@ const products = [
         id: "waffle-hoodie",
         name: "Waffle Hoodie",
         price: 60,
-        description: "Black unisex waffle hoodie with a loose fit, oversized drop shoulder silhouette, and a comfortable hooded finish.",
+        description: "Unisex waffle-knit hoodie with a loose fit, oversized drop-shoulder silhouette, and a comfortable hooded finish.",
         images: [
             "images/wafflehoodiejeansbluefront.png?v=20261022",
             "images/wafflehoodiejeansblueback.png?v=20261022"
@@ -1243,7 +1243,6 @@ const products = [
             {
                 name: "Pink",
                 hex: "#F7C2CF",
-                isNew: true,
                 images: [
                     "images/pinkpantssetfront.png?v=20261102-pink-source",
                     "images/pinkpantssetback.png?v=20261102-pink-source"
@@ -1323,7 +1322,6 @@ const products = [
             {
                 name: "Pink",
                 hex: "#F7C2CF",
-                isNew: true,
                 images: [
                     "images/pinkzipsetfront.png?v=20261102-pink-source",
                     "images/pinkzipsetback.png?v=20261102-pink-source"

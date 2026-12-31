@@ -129,6 +129,39 @@ function showCartStatusMessage(message, type = 'error') {
     statusElement.style.border = '1px solid #f5b5b5';
 }
 
+function hasAcceptedCheckoutTerms() {
+    return document.getElementById('accept-terms')?.checked === true;
+}
+
+function updateCheckoutTermsState() {
+    const accepted = hasAcceptedCheckoutTerms();
+    const checkoutButton = document.getElementById('cart-checkout-button');
+    const recommendationCheckoutButton = document.getElementById('recommendation-dialog-checkout');
+    const dialog = document.getElementById('recommendation-dialog');
+
+    if (checkoutButton) checkoutButton.disabled = !accepted;
+    if (recommendationCheckoutButton) recommendationCheckoutButton.disabled = !accepted;
+
+    if (dialog?.open) {
+        setRecommendationDialogStatus(
+            accepted ? '' : 'Accept the Terms & Conditions in your bag before checkout.',
+            'warning'
+        );
+    }
+}
+
+function initializeCheckoutTermsAcceptance() {
+    const checkbox = document.getElementById('accept-terms');
+    if (!checkbox) return;
+
+    if (checkbox.dataset.initialized !== 'true') {
+        checkbox.dataset.initialized = 'true';
+        checkbox.addEventListener('change', updateCheckoutTermsState);
+    }
+
+    updateCheckoutTermsState();
+}
+
 function getProductById(productId) {
     const normalizedProductId = normalizeCartValue(productId);
     if (!normalizedProductId) return null;
@@ -334,9 +367,225 @@ function getRecommendedProducts() {
     return ordered.slice(0, 2);
 }
 
+function getAvailableRecommendationSizes(product) {
+    const sizes = Array.isArray(product?.sizes) && product.sizes.length
+        ? product.sizes
+        : ['one-size'];
+    const stockEntries = Object.entries(product?.stock || {});
+
+    return sizes.filter((size) => {
+        const stockEntry = stockEntries.find(([stockSize]) => normalizeCartValue(stockSize) === normalizeCartValue(size));
+        return !stockEntry || Number(stockEntry[1]) > 0;
+    });
+}
+
+function setRecommendationDialogStatus(message, type = 'error') {
+    const status = document.getElementById('recommendation-dialog-status');
+    if (!status) return;
+
+    status.textContent = String(message || '');
+    status.dataset.type = type;
+}
+
+function openRecommendationDialog(productId) {
+    const product = getProductById(productId);
+    const dialog = document.getElementById('recommendation-dialog');
+    if (!dialog || !product || product.soldOut) {
+        showCartStatusMessage('This recommendation is currently unavailable.', 'warning');
+        return;
+    }
+
+    const sizes = getAvailableRecommendationSizes(product);
+    if (sizes.length === 0) {
+        showCartStatusMessage('This recommendation is currently unavailable.', 'warning');
+        return;
+    }
+
+    const title = document.getElementById('recommendation-dialog-title');
+    const price = document.getElementById('recommendation-dialog-price');
+    const sizeOptions = document.getElementById('recommendation-dialog-sizes');
+    const colorOptions = document.getElementById('recommendation-dialog-colors');
+    const colorOption = document.getElementById('recommendation-dialog-color-option');
+    const selectedColorLabel = document.getElementById('recommendation-dialog-selected-color');
+    const image = document.getElementById('recommendation-dialog-image');
+
+    dialog.dataset.productId = product.id;
+    dialog.dataset.selectedSize = String(sizes[0]);
+    title.textContent = product.name;
+    price.textContent = `$${(Number(product.price) || 0).toFixed(0)}`;
+    setRecommendationDialogStatus('');
+    sizeOptions.replaceChildren();
+
+    sizes.forEach((size, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'recommendation-size-option';
+        button.textContent = String(size).toUpperCase();
+        button.setAttribute('aria-pressed', String(index === 0));
+        button.addEventListener('click', () => {
+            dialog.dataset.selectedSize = String(size);
+            sizeOptions.querySelectorAll('.recommendation-size-option').forEach((option) => {
+                option.setAttribute('aria-pressed', String(option === button));
+            });
+            setRecommendationDialogStatus('');
+        });
+        sizeOptions.appendChild(button);
+    });
+
+    const colorways = Array.isArray(product.colorways) ? product.colorways : [];
+    colorOptions.replaceChildren();
+    colorOption.hidden = colorways.length === 0;
+
+    if (colorways.length > 0) {
+        const requestedIndex = Number.isInteger(Number(product.selectedColor)) ? Number(product.selectedColor) : 0;
+        const selectedIndex = requestedIndex >= 0 && requestedIndex < colorways.length ? requestedIndex : 0;
+        const startingColor = colorways[selectedIndex] || colorways[0];
+        delete dialog.dataset.selectedColor;
+
+        const updateSelectedColor = (colorway, selectedButton) => {
+            dialog.dataset.selectedColor = colorway.name || 'default';
+            selectedColorLabel.textContent = colorway.name || 'Default';
+            image.src = colorway.images?.[0] || product.images?.[0] || 'images/favicon-diamond.svg';
+            image.alt = `${product.name} in ${colorway.name || 'default'}`;
+            colorOptions.querySelectorAll('.recommendation-color-option').forEach((option) => {
+                option.setAttribute('aria-pressed', String(option === selectedButton));
+            });
+            setRecommendationDialogStatus('');
+        };
+
+        colorways.forEach((colorway, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'recommendation-color-option';
+            button.setAttribute('aria-label', `Select ${colorway.name || 'default'} color`);
+            button.setAttribute('title', colorway.name || 'Default');
+            button.setAttribute('aria-pressed', String(colorway === startingColor));
+            button.style.setProperty('--recommendation-swatch', /^#[\da-f]{3,8}$/i.test(colorway.hex || '') ? colorway.hex : '#b9b5ae');
+            button.addEventListener('click', () => updateSelectedColor(colorway, button));
+            colorOptions.appendChild(button);
+            if (index === selectedIndex) updateSelectedColor(colorway, button);
+        });
+
+        if (!dialog.dataset.selectedColor) updateSelectedColor(startingColor, colorOptions.firstElementChild);
+    } else {
+        dialog.dataset.selectedColor = 'default';
+        selectedColorLabel.textContent = '';
+        image.src = product.images?.[0] || 'images/favicon-diamond.svg';
+        image.alt = product.name;
+    }
+
+    initializeRecommendationDialog();
+    if (!dialog.open) dialog.showModal();
+    updateCheckoutTermsState();
+}
+
+function getRecommendationDialogSelection() {
+    const dialog = document.getElementById('recommendation-dialog');
+    const product = getProductById(dialog?.dataset.productId);
+    if (!dialog || !product) return null;
+
+    return {
+        product,
+        size: dialog.dataset.selectedSize || '',
+        color: dialog.dataset.selectedColor || 'default'
+    };
+}
+
+function addRecommendationToCart() {
+    const selection = getRecommendationDialogSelection();
+    if (!selection || !selection.size) {
+        setRecommendationDialogStatus('Choose an available size to continue.');
+        return;
+    }
+
+    const { product, size, color } = selection;
+    const cart = getCart();
+    const existing = cart.find((item) => normalizeCartValue(item.productId) === normalizeCartValue(product.id)
+        && normalizeCartValue(item.size) === normalizeCartValue(size)
+        && normalizeCartColor(item.color) === normalizeCartColor(color)
+        && !item.sampleKey);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            productId: product.id,
+            name: product.name,
+            size,
+            color,
+            price: Number(product.price) || 0,
+            quantity: 1,
+            image: getColorwayImage(product, color) || product.images?.[0] || ''
+        });
+    }
+
+    saveCart(cart);
+    document.getElementById('recommendation-dialog')?.close();
+    renderCart();
+    showCartStatusMessage(`${product.name} added to your bag.`, 'success');
+}
+
+async function expressCheckoutRecommendedProduct(productId, size, color, button) {
+    if (!hasAcceptedCheckoutTerms()) {
+        setRecommendationDialogStatus('Accept the Terms & Conditions in your bag before checkout.', 'warning');
+        return;
+    }
+
+    const product = getProductById(productId);
+    if (!product || product.soldOut) {
+        setRecommendationDialogStatus('This recommendation is currently unavailable.');
+        return;
+    }
+
+    const sizes = getAvailableRecommendationSizes(product);
+    const selectedSize = sizes.find((availableSize) => normalizeCartValue(availableSize) === normalizeCartValue(size));
+    if (!selectedSize) {
+        setRecommendationDialogStatus('Choose an available size to continue.');
+        return;
+    }
+
+    const colorways = Array.isArray(product.colorways) ? product.colorways : [];
+    const selectedColor = colorways.find((colorway) => normalizeCartColor(colorway.name) === normalizeCartColor(color))?.name
+        || colorways[0]?.name
+        || 'default';
+
+    if (button?.disabled) return;
+    if (button) {
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+    }
+
+    const cartStatus = document.getElementById('cart-status');
+    if (cartStatus) {
+        cartStatus.textContent = '';
+        cartStatus.style.display = 'none';
+    }
+
+    try {
+        await directCheckoutProduct({
+            productId: product.id,
+            name: product.name,
+            color: selectedColor,
+            size: selectedSize
+        });
+        if (cartStatus?.textContent.trim()) {
+            setRecommendationDialogStatus(cartStatus.textContent.trim());
+        }
+    } catch (error) {
+        setRecommendationDialogStatus(error.message || 'Checkout failed. Please try again.');
+    } finally {
+        if (button?.isConnected) {
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+        }
+    }
+}
+
 function renderFrequentlyBought() {
     const container = document.getElementById('frequently-bought-list');
     if (!container) return;
+
+    initializeRecommendationDialog();
 
     const recommended = getRecommendedProducts();
 
@@ -352,20 +601,51 @@ function renderFrequentlyBought() {
         const price = Number(product.price) || 0;
 
         return `
-            <a class="frequently-bought-item" href="product.html?id=${encodeURIComponent(product.id)}">
-                <div class="frequently-bought-media">
-                    <img src="${image}" alt="${product.name}" />
-                </div>
-                <div class="frequently-bought-copy">
-                    <span class="frequently-bought-name">${product.name}</span>
-                    <strong>$${price.toFixed(0)}</strong>
-                </div>
-            </a>
+            <article class="frequently-bought-item">
+                <a class="frequently-bought-product" href="product.html?id=${encodeURIComponent(product.id)}">
+                    <div class="frequently-bought-media">
+                        <img src="${image}" alt="${product.name}" />
+                    </div>
+                    <div class="frequently-bought-copy">
+                        <span class="frequently-bought-name">${product.name}</span>
+                        <strong>$${price.toFixed(0)}</strong>
+                    </div>
+                </a>
+                <button class="frequently-bought-express" type="button" data-product-id="${encodeURIComponent(product.id)}" aria-label="Choose options for ${product.name}" title="Choose options"><span aria-hidden="true">+</span></button>
+            </article>
         `;
     }).join('');
+
+    container.querySelectorAll('.frequently-bought-express').forEach((button) => {
+        button.addEventListener('click', () => {
+            openRecommendationDialog(decodeURIComponent(button.dataset.productId || ''));
+        });
+    });
+}
+
+function initializeRecommendationDialog() {
+    const dialog = document.getElementById('recommendation-dialog');
+    if (!dialog || dialog.dataset.initialized === 'true') return;
+
+    dialog.dataset.initialized = 'true';
+    document.getElementById('recommendation-dialog-close')?.addEventListener('click', () => dialog.close());
+    document.getElementById('recommendation-dialog-add')?.addEventListener('click', addRecommendationToCart);
+    document.getElementById('recommendation-dialog-checkout')?.addEventListener('click', (event) => {
+        const selection = getRecommendationDialogSelection();
+        if (!selection) {
+            setRecommendationDialogStatus('This recommendation is currently unavailable.');
+            return;
+        }
+        expressCheckoutRecommendedProduct(selection.product.id, selection.size, selection.color, event.currentTarget);
+    });
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+    updateCheckoutTermsState();
 }
 
 function renderCart() {
+    initializeCheckoutTermsAcceptance();
     document.querySelectorAll('.sale-note, .cart-item-price-old, .cart-summary-sale-old, [class*="sale-price-old"], [class*="sale-price-current"].sale-price-current').forEach((element) => element.remove());
 
     const cartItemsContainer = document.getElementById('cart-items');
@@ -513,6 +793,12 @@ async function createStripeCheckoutSession(payload) {
 }
 
 async function checkout() {
+    if (!hasAcceptedCheckoutTerms()) {
+        showCartStatusMessage('Please accept the Terms & Conditions before checkout.', 'warning');
+        document.getElementById('accept-terms')?.focus();
+        return;
+    }
+
     const cart = getCart();
     if (cart.length === 0) {
         showCartStatusMessage('Your cart is empty.', 'warning');

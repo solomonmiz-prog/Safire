@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAFIRE Product</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon-diamond.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261201-3">
+    <link rel="stylesheet" href="css/style.css?v=20261231-7">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRDGNCGW"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -42,7 +42,7 @@
                 <h1 id="product-name"></h1>
                 <p class="price"><span id="product-price"></span><del id="sample-regular-price" hidden style="color:#888;font-size:0.8em;margin-left:8px;"></del></p>
                 <p id="sample-sale-discount" hidden style="margin:0;color:#5f5c58;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Sample Sale · 40% Off</p>
-                <p class="desc" id="product-description"></p>
+                <p class="desc product-brief" id="product-description"></p>
                 <div id="product-meta-row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:-4px;">
                     <p class="desc" id="product-gender" style="margin:0;font-weight:600;"></p>
                     <p class="desc" id="selected-color-label" style="margin:0;font-weight:600;"></p>
@@ -67,6 +67,10 @@
 
                 <div class="accordion" id="product-accordion">
                     <details>
+                        <summary>Description</summary>
+                        <p id="description-text"></p>
+                    </details>
+                    <details>
                         <summary>Details</summary>
                         <p id="details-text"></p>
                     </details>
@@ -90,9 +94,9 @@
     </main>
 
     <script src="https://js.stripe.com/v3/"></script>
-    <script src="js/products.js?v=20261120"></script>
+    <script src="js/products.js?v=20261231-2"></script>
     <script src="js/sample-sale.js?v=20261228-1"></script>
-    <script src="js/cart.js?v=20261227-5"></script>
+    <script src="js/cart.js?v=20261231-4"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
         const productId = params.get('id');
@@ -157,6 +161,13 @@
 
         function formatPrice(value) {
             return Math.round(Number(value) || 0).toString();
+        }
+
+        function createProductBrief(description, maxWords = 7) {
+            const words = String(description || '').trim().match(/\S+/g) || [];
+            if (words.length <= maxWords) return words.join(' ');
+
+            return words.slice(0, maxWords).join(' ').replace(/[.,;:!?]+$/, '');
         }
 
         function normalizeValue(value) {
@@ -509,10 +520,11 @@
                     priceElement.textContent = `$${formatPrice(originalPrice)}`;
                 }
             })();
-            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-description').textContent = createProductBrief(product.description);
 
             const parsedSections = parseProductDetailSections(product.details, product.careInstructions);
             const isWaffleBeanie = String(product.id || product.productId || '').trim() === 'waffle-beanie';
+            setAccordionSection('description-text', parsedSections.Note || product.description);
             setAccordionSection('details-text', parsedSections.Details);
             setAccordionSection('features-text', parsedSections.Features);
             setAccordionSection('care-text', parsedSections['Care Instructions']);

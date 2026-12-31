@@ -61,7 +61,7 @@
     }
     </script>
     <link rel="icon" type="image/svg+xml" href="images/favicon-diamond.svg">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261231-9">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
         (function(){
@@ -69,19 +69,19 @@
         })();
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@300&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
         @import url('https://fonts.cdnfonts.com/css/bellaboo');
         @import url('https://fonts.cdnfonts.com/css/neue-montreal');
 
         :root {
-            --primary: #f5f3ef;
-            --secondary: #2a2724;
-            --accent: #d8d4cc;
-            --dark-gray: #2c2927;
-            --light-gray: #f7f3ee;
-            --text-primary: #2a2724;
-            --text-secondary: #524c45;
-            --text-light: #796f62;
+            --primary: #f7f6f2;
+            --secondary: #191919;
+            --accent: #748ba1;
+            --dark-gray: #191919;
+            --light-gray: #f7f6f2;
+            --text-primary: #191919;
+            --text-secondary: #191919;
+            --text-light: #b9b5ae;
         }
 
         * {
@@ -95,17 +95,17 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color: var(--text-primary);
             line-height: 1.6;
-            background-color: #f5f3ef !important;
+            background-color: #f7f6f2 !important;
             overflow-x: hidden;
         }
 
         body {
-            background: #f5f3ef !important;
+            background: #f7f6f2 !important;
             background-attachment: scroll;
             min-height: 100vh;
         }
 
-        html { background: #f5f3ef !important; }
+        html { background: #f7f6f2 !important; }
         body > * { background-color: transparent; }
 
         h1, h2, h3, h4, h5, h6,
@@ -113,7 +113,7 @@
         .safire-brand-name,
         .product-meta h3,
         .section-head h2 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: 'Manrope', sans-serif;
             font-weight: 500;
             line-height: 1.15;
         }
@@ -487,17 +487,17 @@
             gap: 12px;
             min-height: 48px;
             padding: 11px 14px 11px 18px;
-            border: 1px solid #fff;
-            background: #fff;
-            color: #171717;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
             font-size: 13px;
             letter-spacing: 0.8px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
         }
 
         #sample-sale-trigger:hover {
-            border-color: #e8e8e8;
-            background: #e8e8e8;
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
         }
 
         #sample-sale-trigger:focus-visible {
@@ -825,9 +825,7 @@
         .testimonials-section {
             position: relative;
             padding: 92px 0;
-            background:
-                radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 42%),
-                linear-gradient(135deg, #f3efe7 0%, #ece6dc 50%, #f7f2ea 100%);
+            background: #f7f6f2;
             overflow: hidden;
         }
 
@@ -836,7 +834,7 @@
             position: absolute;
             inset: 0;
             background: url('images/concretebackround.png') center / cover no-repeat;
-            opacity: 0.06;
+            opacity: 0.025;
             pointer-events: none;
         }
 
@@ -852,11 +850,11 @@
 
         .reviews-feature {
             border-radius: 22px;
-            border: 1px solid rgba(20, 16, 11, 0.14);
-            background: linear-gradient(160deg, #1d1a17, #2c2620);
-            color: #ffffff;
+            border: 1px solid #e0ddd6;
+            background: #eeece6;
+            color: #5c5953;
             padding: 28px 24px;
-            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 12px 26px rgba(25, 25, 25, 0.06);
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -867,16 +865,16 @@
             align-items: center;
             width: fit-content;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.36);
+            border: 1px solid #d5d1c9;
             padding: 6px 11px;
             text-transform: uppercase;
             font-size: 10px;
             letter-spacing: 1.2px;
-            color: rgba(255, 255, 255, 0.9);
+            color: #77736d;
         }
 
         .reviews-feature h2 {
-            color: #ffffff;
+            color: #5c5953;
             font-size: clamp(30px, 3vw, 46px);
             line-height: 0.95;
             margin-bottom: 4px;
@@ -885,7 +883,7 @@
         }
 
         .reviews-feature p {
-            color: rgba(255, 255, 255, 0.85);
+            color: #6d6964;
             line-height: 1.45;
             font-size: 14px;
         }
@@ -899,11 +897,11 @@
         .testimonial {
             position: relative;
             border-radius: 16px;
-            border: 1px solid rgba(42, 39, 36, 0.16);
-            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid #e3e0da;
+            background: #ffffff;
             backdrop-filter: blur(2px);
             padding: 18px 18px 16px;
-            box-shadow: 0 10px 24px rgba(36, 28, 18, 0.08);
+            box-shadow: 0 8px 20px rgba(25, 25, 25, 0.045);
             text-align: left;
         }
 
@@ -918,7 +916,7 @@
         }
 
         .testimonial-stars {
-            color: #b1884f;
+            color: #9a8567;
             font-size: 16px;
             margin-bottom: 8px;
             letter-spacing: 1px;
@@ -926,7 +924,7 @@
 
         .testimonial p {
             font-style: normal;
-            color: #26221d;
+            color: #5c5953;
             line-height: 1.58;
             margin-bottom: 14px;
             font-size: 14px;
@@ -934,7 +932,7 @@
 
         .testimonial-author {
             font-weight: 700;
-            color: #1d1a17;
+            color: #4f4c47;
             font-size: 12px;
             letter-spacing: 0.3px;
             text-transform: uppercase;
@@ -946,8 +944,8 @@
             font-size: 10px;
             letter-spacing: 0.9px;
             text-transform: uppercase;
-            color: #5a5044;
-            border: 1px solid rgba(90, 80, 68, 0.28);
+            color: #77736d;
+            border: 1px solid #d5d1c9;
             border-radius: 999px;
             padding: 4px 8px;
         }
@@ -968,9 +966,9 @@
 
         .reviews-see-all-btn {
             appearance: none;
-            border: 1px solid rgba(34, 29, 23, 0.25);
-            background: #1f1b16;
-            color: #f7f2ea;
+            border: 1px solid #d5d1c9;
+            background: #eeece6;
+            color: #5c5953;
             border-radius: 999px;
             padding: 10px 22px;
             font-size: 12px;
@@ -984,8 +982,8 @@
         .reviews-see-all-btn:hover {
             transform: translateY(-1px);
             opacity: 0.98;
-            background: #2b241d;
-            border-color: rgba(34, 29, 23, 0.4);
+            background: #e4e1da;
+            border-color: #b9b5ae;
         }
 
         @media (max-width: 1020px) {
@@ -1071,10 +1069,10 @@
         /* Email Signup Section */
         .email-signup-section {
             position: relative;
-            background: linear-gradient(140deg, #efe8dd 0%, #f7f2e9 100%);
+            background: #f7f6f2;
             padding: 84px 0;
-            border-top: 1px solid rgba(42,39,36,0.12);
-            border-bottom: 1px solid rgba(42,39,36,0.12);
+            border-top: 1px solid #e5e2dc;
+            border-bottom: 1px solid #e5e2dc;
             overflow: hidden;
         }
 
@@ -1082,7 +1080,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 82% 20%, rgba(177, 136, 79, 0.16) 0%, rgba(177, 136, 79, 0) 40%);
+            background: radial-gradient(circle at 82% 20%, rgba(185, 181, 174, 0.16) 0%, rgba(185, 181, 174, 0) 40%);
             pointer-events: none;
         }
 
@@ -1092,8 +1090,9 @@
             max-width: 960px;
             margin: 0 auto;
             border-radius: 22px;
-            background: #1e1a15;
-            border: 1px solid rgba(255,255,255,0.16);
+            background: #eeece6;
+            border: 1px solid #e0ddd6;
+            box-shadow: 0 12px 26px rgba(25, 25, 25, 0.045);
             padding: 30px;
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1103,7 +1102,7 @@
 
         .signup-kicker {
             margin: 0 0 10px;
-            color: rgba(255,255,255,0.72);
+            color: #8a867f;
             text-transform: uppercase;
             letter-spacing: 1.6px;
             font-size: 10px;
@@ -1111,7 +1110,7 @@
         }
 
         .signup-content h2 {
-            color: #ffffff;
+            color: #5c5953;
             font-size: clamp(30px, 4vw, 46px);
             font-weight: 700;
             line-height: 0.95;
@@ -1121,7 +1120,7 @@
         }
 
         .signup-sub {
-            color: rgba(255,255,255,0.86);
+            color: #6d6964;
             font-size: 14px;
             line-height: 1.55;
             margin: 0;
@@ -1134,8 +1133,8 @@
             max-width: none;
             margin: 0;
             flex-wrap: nowrap;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.16);
+            background: #f7f6f2;
+            border: 1px solid #dedbd4;
             border-radius: 14px;
             padding: 8px;
         }
@@ -1144,16 +1143,16 @@
             flex: 1;
             min-width: 0;
             padding: 13px 14px;
-            border: 1px solid transparent;
+            border: 1px solid #dedbd4;
             border-radius: 10px;
             font-size: 14px;
-            background: #fffaf3;
-            color: #1e1a15;
+            background: #ffffff;
+            color: #5c5953;
         }
 
         .signup-form input:focus {
             outline: none;
-            border-color: rgba(177, 136, 79, 0.75);
+            border-color: #8a867f;
         }
 
         .signup-form button {
@@ -1161,6 +1160,83 @@
             white-space: nowrap;
             min-height: 46px;
             border-radius: 10px;
+        }
+
+        .signup-form .btn-primary {
+            border: 1px solid #d5d1c9;
+            background: #e7e4de;
+            color: #5c5953;
+            box-shadow: none;
+        }
+
+        .signup-form .btn-primary:hover {
+            background: #dedbd4;
+            border-color: #b9b5ae;
+            color: #4f4c47;
+        }
+
+        .payment-security-section {
+            padding: 48px 0;
+            border-top: 1px solid #e5e2dc;
+            background: #f7f6f2;
+            color: #5c5953;
+            text-align: center;
+        }
+
+        .payment-security-heading {
+            margin: 0 0 26px;
+            color: #6d6964;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .payment-security-methods {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 42px;
+        }
+
+        .payment-security-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #6d6964;
+        }
+
+        .payment-security-method p {
+            margin: 0;
+            color: #6d6964;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        .payment-stripe-wordmark {
+            display: inline-flex;
+            min-width: 90px;
+            min-height: 36px;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border: 1px solid #e3e0da;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #635bff;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.06em;
+            line-height: 1;
+            text-transform: lowercase;
+        }
+
+        .payment-security-lock {
+            width: 34px;
+            height: 34px;
+            color: #8a867f;
         }
 
         /* Filters Section */
@@ -2547,7 +2623,6 @@
         }
 
         .why-choose-item,
-        .testimonial,
         .look-item {
             background: #2a2724;
             border: 1px solid #1f1f1f;
@@ -2555,12 +2630,9 @@
         }
 
         .why-choose-item h3,
-        .testimonial p,
-        .testimonial-author,
         .look-item h3,
         .look-item p,
-        .complete-look-section > p,
-        .signup-content p {
+        .complete-look-section > p {
             color: #ffffff;
         }
 
@@ -4993,6 +5065,293 @@
                 margin-top: 16px;
             }
         }
+
+        /* Warm-ivory SAFIRE design system */
+        html,
+        body {
+            background: #f7f6f2 !important;
+            color: #191919 !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .brand,
+        .safire-brand-name,
+        .section-head h2,
+        .product-badge,
+        .product-info h3,
+        .product-meta h3,
+        .cart-title,
+        .important-label {
+            color: #191919;
+            font-family: 'Manrope', sans-serif !important;
+            font-weight: 600;
+        }
+
+        body,
+        nav a,
+        button,
+        input,
+        select,
+        textarea,
+        .product-info p,
+        .product-price,
+        .product-regular-price,
+        .size-selector,
+        .size-btn,
+        .filter-btn {
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        p,
+        span,
+        small,
+        nav a,
+        .product-info p,
+        .product-price,
+        .size-selector label,
+        .product-category {
+            color: #191919;
+        }
+
+        small,
+        .product-category,
+        .tap-hint,
+        .section-eyebrow {
+            color: #b9b5ae;
+        }
+
+        .products-section,
+        .product-grid,
+        .product,
+        .product-info,
+        .product-image-container,
+        .image-swap,
+        .filter-panel,
+        .filter-content {
+            background-color: #f7f6f2 !important;
+        }
+
+        .product,
+        .filter-panel,
+        .filter-btn,
+        .quick-category-btn,
+        .size-btn {
+            border-color: #b9b5ae !important;
+        }
+
+        .add-to-cart-btn,
+        .checkout-btn,
+        .place-order-btn,
+        .stripe-button,
+        .express-next-btn {
+            background: #f7f6f2 !important;
+            color: #191919 !important;
+            border-color: #b9b5ae !important;
+        }
+
+        .filter-btn,
+        .quick-category-btn,
+        .continue-shopping,
+        .track-order {
+            background: #f3f1ec !important;
+            color: #191919 !important;
+            border-color: #b9b5ae !important;
+        }
+
+        .color-options {
+            flex-wrap: wrap;
+            gap: 8px;
+            overflow: visible;
+            padding: 3px;
+        }
+
+        .color-circle {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border: 1px solid #b9b5ae !important;
+            outline: none;
+        }
+
+        .color-circle.active {
+            border: 1px solid #b9b5ae !important;
+            outline: 1px solid #8a867f;
+            outline-offset: 2px;
+            box-shadow: none;
+            z-index: 1;
+        }
+
+        .product-info h3 {
+            font-size: 11.5px;
+            font-weight: 500 !important;
+            color: #5c5953 !important;
+            letter-spacing: 0.035em;
+            line-height: 1.2;
+        }
+
+        .product-info h3 > span {
+            color: #5c5953 !important;
+        }
+
+        .product-price,
+        .product-regular-price {
+            color: #8a867f !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 10px !important;
+            font-weight: 300 !important;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        #sample-sale-trigger {
+            min-height: 41px;
+            gap: 10px;
+            padding: 9px 12px 9px 15px;
+            font-size: 11px;
+        }
+
+        #sample-sale-trigger .hero-sale-discount {
+            padding: 5px 7px;
+            font-size: 9.5px;
+        }
+
+        .safire-brand-name {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            top: calc(50% + 6px);
+            width: clamp(120px, 14vw, 160px);
+            height: auto;
+            color: #ffffff !important;
+            font-size: 0;
+            line-height: 0;
+            text-decoration: none;
+            filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.36));
+        }
+
+        .safire-brand-name img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .color-circle.new-color::after {
+            content: none !important;
+        }
+
+        .color-circle.active {
+            outline-color: #8a867f;
+        }
+
+        .cart-count-badge {
+            background: #e7e4de !important;
+            color: #191919 !important;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #748ba1;
+            outline-offset: 3px;
+        }
+
+        .email-signup-section {
+            background: #f7f6f2 !important;
+        }
+
+        .email-signup-section .signup-shell {
+            background: #eeece6 !important;
+            border-color: #e0ddd6 !important;
+        }
+
+        .email-signup-section .signup-kicker {
+            color: #8a867f !important;
+        }
+
+        .email-signup-section .signup-content h2 {
+            color: #5c5953 !important;
+        }
+
+        .email-signup-section .signup-sub {
+            color: #6d6964 !important;
+        }
+
+        .email-signup-section .signup-form {
+            background: #f7f6f2 !important;
+            border-color: #dedbd4 !important;
+        }
+
+        .email-signup-section .signup-form input {
+            background: #ffffff !important;
+            color: #5c5953 !important;
+            border-color: #dedbd4 !important;
+        }
+
+        .email-signup-section .signup-form button {
+            background: #e7e4de !important;
+            color: #5c5953 !important;
+            border-color: #d5d1c9 !important;
+        }
+
+        .testimonials-section {
+            background: #f7f6f2 !important;
+        }
+
+        .testimonials-section .reviews-feature {
+            background: #eeece6 !important;
+            border-color: #e0ddd6 !important;
+            color: #5c5953 !important;
+            box-shadow: 0 12px 26px rgba(25, 25, 25, 0.06) !important;
+        }
+
+        .testimonials-section .reviews-feature h2 {
+            color: #5c5953 !important;
+        }
+
+        .testimonials-section .reviews-feature p {
+            color: #6d6964 !important;
+        }
+
+        .testimonials-section .testimonial {
+            background: #ffffff !important;
+            border-color: #e3e0da !important;
+            box-shadow: 0 8px 20px rgba(25, 25, 25, 0.045) !important;
+        }
+
+        .testimonials-section .testimonial p {
+            color: #5c5953 !important;
+        }
+
+        .testimonials-section .testimonial-author {
+            color: #4f4c47 !important;
+        }
+
+        .testimonials-section .testimonial-tag,
+        .testimonials-section .testimonial-stars {
+            color: #8a867f !important;
+        }
+
+        .payment-security-section {
+            background: #f7f6f2 !important;
+            color: #5c5953 !important;
+        }
+
+        .payment-security-heading,
+        .payment-security-method p {
+            color: #6d6964 !important;
+        }
+
+        .payment-security-lock {
+            color: #8a867f !important;
+        }
+
+        #sample-sale-trigger,
+        #sample-sale-trigger > span,
+        #sample-sale-trigger .hero-sale-discount {
+            color: #ffffff !important;
+        }
     </style>
 </head>
 <body>
@@ -5008,7 +5367,7 @@
     </div>
     <div class="logo-container">
     </div>
-    <span class="safire-brand-name">Safire</span>
+    <a class="safire-brand-name" href="index.html" aria-label="SAFIRE home"><img src="images/safirelogo.png" alt="SAFIRE"></a>
     <div class="header-right">
         <div class="header-actions">
             <a class="cart-icon" href="cart.html" title="Shopping Cart" aria-label="Open cart">
@@ -5333,6 +5692,25 @@
     </div>
 </div>
 
+<dialog class="recommendation-dialog home-product-dialog" id="home-options-dialog" aria-label="Product options">
+    <div class="recommendation-dialog-panel">
+        <button class="recommendation-dialog-close" id="home-options-close" type="button" aria-label="Close product options">×</button>
+        <div class="home-options-heading" id="home-options-heading" hidden>
+            <p class="recommendation-dialog-eyebrow">Complete the Look</p>
+            <h2 id="home-options-title">Choose your options</h2>
+            <p class="recommendation-dialog-price" id="home-options-total"></p>
+        </div>
+        <div class="home-options-items" id="home-options-items"></div>
+        <div class="home-options-footer" id="home-options-footer">
+            <p class="recommendation-dialog-status home-options-status" id="home-options-status" role="status" aria-live="polite"></p>
+            <div class="recommendation-dialog-actions">
+                <button id="home-options-add" type="button">Add to Bag</button>
+                <button id="home-options-checkout" type="button">Express Checkout</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+
 <!-- Order Confirmation Modal -->
 <div class="confirmation-modal" id="confirmation-modal">
     <div class="confirmation-icon">✓</div>
@@ -5557,17 +5935,21 @@
 </section>
 
 <!-- Payment Security Section -->
-<section style="padding: 60px 0; background: #f5f3ef; color: #2a2724; text-align: center;">
+<section class="payment-security-section">
     <div class="container">
-        <h3 style="margin-bottom: 40px; font-size: 20px; letter-spacing: 1px; color: #2a2724;">SECURE PAYMENT METHODS</h3>
-        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; align-items: center;">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                <div style="display: inline-flex; align-items: center; justify-content: center; min-width: 116px; padding: 10px 18px; border-radius: 999px; background: #ffffff; color: #635bff; font-size: 24px; font-weight: 800; letter-spacing: -1.2px; line-height: 1; text-transform: lowercase; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);">stripe</div>
-                <p style="margin: 0; font-size: 14px; font-weight: 600;">Stripe</p>
+        <h3 class="payment-security-heading">Secure Payment Methods</h3>
+        <div class="payment-security-methods">
+            <div class="payment-security-method">
+                <div class="payment-stripe-wordmark" aria-label="Stripe">stripe</div>
+                <p>Stripe</p>
             </div>
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                <span style="font-size: 32px;">🔒</span>
-                <p style="margin: 0; font-size: 14px; font-weight: 600;">Secure & Encrypted</p>
+            <div class="payment-security-method">
+                <svg class="payment-security-lock" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="6.5" y="14" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10.5 14V9a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="16" cy="21" r="1.5" fill="currentColor"/>
+                </svg>
+                <p>Secure &amp; Encrypted</p>
             </div>
         </div>
     </div>
@@ -5601,7 +5983,7 @@ const productsData = [
         price: 60,
         image1: "images/wafflehoodiejeansbluefront.png?v=20261022",
         image2: "images/wafflehoodiejeansblueback.png?v=20261022",
-        description: "Black unisex waffle hoodie with a loose fit, oversized drop shoulder silhouette, and a comfortable hooded finish.",
+        description: "Unisex waffle-knit hoodie with a loose fit, oversized drop-shoulder silhouette, and a comfortable hooded finish.",
         details: "Elevate your daily rotation with this premium knit pullover. Designed with a loose fit and drop shoulder silhouette, this Unisex hoodie features an intricate jacquard pattern that adds sophisticated texture to a classic streetwear staple. Crafted from a midweight dyed polyester blend, it offers exceptional comfort and durability for everyday casual wear, skateboarding, or street dance. Functional details include a cozy hooded neckline, set-in long sleeves, a convenient patch pocket, and classic ribbed trim at the collar, cuffs, and hem to complete the clean H-line shape.\n\nMinor batch differences can occur during blank garment production due to variations in fabric, dye and processing. This is common in apparel manufacturing, and we work hard to keep every item consistent.\n\nProduct Code\nWAF-HOODIE-BLK\n\nGender\nUnisex\n\nFit\nOversized\n\nFeatures\nWaffle\nPocket\nDrop shoulder\nHooded\n\nNeckline\nHooded\n\nSleeve Style\nDrop Shoulder\n\nSleeve Length\nLong Sleeve\n\nSeason\nSpring\n\nStyle\nBasics / Casual / Preppy / Sporty / Street\n\nMaterial\n63% polyester, 33% cotton, 4% spandex\n\nFabric Weight\n360 gsm (10.6 oz)\n\nThickness\nThick\n\nBreathability\nModerate\n\nCare Instructions\nMachine wash at 30°C (gentle cycle)\nDo not bleach\nTumble dry low\nIron at low temperature, avoid ironing on print\nDo not dry clean",
         shippingReturns: "Free shipping from U.S. fulfillment. International shipping available. Returns accepted within 30 days if unworn with tags.",
         careInstructions: "Machine wash at 30°C (gentle cycle)\nDo not bleach\nTumble dry low\nIron at low temperature, avoid ironing on print\nDo not dry clean",
@@ -6579,7 +6961,6 @@ const productsData = [
             {
                 name: "Pink",
                 hex: "#F7C2CF",
-                isNew: true,
                 images: {
                     front: "images/pinkpantssetfront.png?v=20261102-pink-source",
                     back: "images/pinkpantssetback.png?v=20261102-pink-source"
@@ -6667,7 +7048,6 @@ const productsData = [
             {
                 name: "Pink",
                 hex: "#F7C2CF",
-                isNew: true,
                 images: {
                     front: "images/pinkzipsetfront.png?v=20261102-pink-source",
                     back: "images/pinkzipsetback.png?v=20261102-pink-source"
@@ -7069,6 +7449,296 @@ function renderPagination(totalPages, paginationDiv) {
     paginationDiv.innerHTML = paginationHTML;
 }
 
+const homeProductOptionsState = { items: [] };
+
+function getHomeProduct(productIdentifier) {
+    const normalizedIdentifier = String(productIdentifier || '').trim().toLowerCase();
+    return productsData.find((product) => (
+        String(product.id) === normalizedIdentifier
+        || String(product.productId || '').trim().toLowerCase() === normalizedIdentifier
+    )) || null;
+}
+
+function getHomeProductOptionsSizes(product) {
+    const sizes = Array.isArray(product.sizes) && product.sizes.length
+        ? product.sizes
+        : Object.keys(product.stock || {});
+    const stock = product.stock || {};
+
+    return sizes.filter((size) => {
+        const stockSize = Object.keys(stock).find((key) => key.toLowerCase() === String(size).toLowerCase());
+        return stockSize === undefined || Number(stock[stockSize]) > 0;
+    });
+}
+
+function setHomeOptionsStatus(message, type = 'error') {
+    const status = document.getElementById('home-options-status');
+    if (!status) return;
+    status.textContent = String(message || '');
+    status.dataset.type = type;
+}
+
+function getHomeOptionImage(entry) {
+    const color = entry.colors[entry.colorIndex];
+    return color?.images?.front || entry.product.image1 || 'images/favicon-diamond.svg';
+}
+
+function renderHomeProductOptions() {
+    const container = document.getElementById('home-options-items');
+    const footer = document.getElementById('home-options-footer');
+    const heading = document.getElementById('home-options-heading');
+    const title = document.getElementById('home-options-title');
+    const total = document.getElementById('home-options-total');
+    const dialog = document.getElementById('home-options-dialog');
+    if (!container || !footer || !heading || !title || !total || !dialog) return;
+
+    const isBundle = homeProductOptionsState.items.length > 1;
+    heading.hidden = !isBundle;
+    dialog.dataset.bundle = String(isBundle);
+    dialog.setAttribute('aria-label', isBundle ? 'Complete the Look product options' : `${homeProductOptionsState.items[0]?.product.name || 'Product'} options`);
+    title.textContent = isBundle ? 'Complete the Look' : 'Choose your options';
+    total.textContent = `${isBundle ? 'Set total' : 'Price'}: $${homeProductOptionsState.items.reduce((sum, entry) => sum + (Number(entry.product.price) || 0), 0).toFixed(0)}`;
+    container.replaceChildren();
+
+    homeProductOptionsState.items.forEach((entry, itemIndex) => {
+        const product = entry.product;
+        const card = document.createElement('section');
+        card.className = 'home-options-item recommendation-dialog-layout';
+        card.dataset.itemIndex = String(itemIndex);
+
+        const imageWrap = document.createElement('div');
+        imageWrap.className = 'home-options-image-wrap recommendation-dialog-image-wrap';
+        const image = document.createElement('img');
+        image.className = 'home-options-image';
+        image.src = getHomeOptionImage(entry);
+        image.alt = `${product.name} in ${entry.colors[entry.colorIndex]?.name || 'default'}`;
+        imageWrap.appendChild(image);
+
+        const content = document.createElement('div');
+        content.className = 'home-options-item-content recommendation-dialog-content';
+        const eyebrow = document.createElement('p');
+        eyebrow.className = 'recommendation-dialog-eyebrow';
+        eyebrow.textContent = isBundle ? 'Select your variants' : 'Product options';
+        const name = document.createElement('h2');
+        name.className = 'home-options-item-name';
+        name.textContent = product.name;
+        const price = document.createElement('p');
+        price.className = 'home-options-item-price recommendation-dialog-price';
+        price.textContent = `$${(Number(product.price) || 0).toFixed(0)}`;
+        content.append(eyebrow, name, price);
+
+        const sizeGroup = document.createElement('div');
+        sizeGroup.className = 'home-options-choice-group';
+        const sizeLabel = document.createElement('p');
+        sizeLabel.className = 'recommendation-dialog-label';
+        sizeLabel.textContent = 'Select size';
+        const sizeOptions = document.createElement('div');
+        sizeOptions.className = 'recommendation-dialog-sizes';
+        sizeOptions.setAttribute('role', 'group');
+        sizeOptions.setAttribute('aria-label', `Available sizes for ${product.name}`);
+
+        entry.sizes.forEach((size) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'recommendation-size-option';
+            button.textContent = String(size).toUpperCase();
+            button.setAttribute('aria-pressed', String(String(entry.size).toLowerCase() === String(size).toLowerCase()));
+            button.addEventListener('click', () => {
+                entry.size = size;
+                sizeOptions.querySelectorAll('.recommendation-size-option').forEach((option) => {
+                    option.setAttribute('aria-pressed', String(option === button));
+                });
+                setHomeOptionsStatus('');
+            });
+            sizeOptions.appendChild(button);
+        });
+        sizeGroup.append(sizeLabel, sizeOptions);
+        content.appendChild(sizeGroup);
+
+        const colorGroup = document.createElement('div');
+        colorGroup.className = 'home-options-choice-group';
+        const colorLabel = document.createElement('p');
+        colorLabel.className = 'recommendation-dialog-label';
+        colorLabel.textContent = 'Select color';
+        const colorOptions = document.createElement('div');
+        colorOptions.className = 'recommendation-dialog-colors';
+        colorOptions.setAttribute('role', 'group');
+        colorOptions.setAttribute('aria-label', `Available colors for ${product.name}`);
+        const selectedColorName = document.createElement('p');
+        selectedColorName.className = 'recommendation-dialog-selected-color';
+
+        entry.colors.forEach((color, colorIndex) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'recommendation-color-option';
+            button.setAttribute('aria-label', `Select ${color.name || 'default'} for ${product.name}`);
+            button.title = color.name || 'Default';
+            button.setAttribute('aria-pressed', String(colorIndex === entry.colorIndex));
+            button.style.setProperty('--recommendation-swatch', /^#[\da-f]{3,8}$/i.test(color.hex || '') ? color.hex : '#b9b5ae');
+            button.addEventListener('click', () => {
+                entry.colorIndex = colorIndex;
+                colorOptions.querySelectorAll('.recommendation-color-option').forEach((option) => {
+                    option.setAttribute('aria-pressed', String(option === button));
+                });
+                selectedColorName.textContent = color.name || 'Default';
+                image.src = getHomeOptionImage(entry);
+                image.alt = `${product.name} in ${color.name || 'default'}`;
+                setHomeOptionsStatus('');
+            });
+            colorOptions.appendChild(button);
+        });
+        selectedColorName.textContent = entry.colors[entry.colorIndex]?.name || 'Default';
+        colorGroup.append(colorLabel, colorOptions, selectedColorName);
+        content.appendChild(colorGroup);
+        card.append(imageWrap, content);
+        container.appendChild(card);
+    });
+
+    if (isBundle) {
+        dialog.querySelector('.recommendation-dialog-panel')?.appendChild(footer);
+    } else {
+        container.querySelector('.home-options-item-content')?.appendChild(footer);
+    }
+}
+
+function openHomeProductOptions(productIdentifier, bundleItems = null) {
+    const requests = Array.isArray(bundleItems) && bundleItems.length
+        ? bundleItems
+        : [{ productId: productIdentifier }];
+    const resolvedItems = requests.map((request) => {
+        const product = getHomeProduct(request.productId);
+        if (!product || product.sampleKey || isProductSoldOut(product)) return null;
+
+        const sizes = getHomeProductOptionsSizes(product);
+        if (!sizes.length) return null;
+
+        const colors = Array.isArray(product.colors) && product.colors.length
+            ? product.colors
+            : [{ name: 'Default', hex: '#b9b5ae', images: { front: product.image1 } }];
+        const preferredColorIndex = colors.findIndex((color) => (
+            String(color.name || '').trim().toLowerCase() === String(request.preferredColor || '').trim().toLowerCase()
+        ));
+        const savedColorIndex = Number.isInteger(Number(product.selectedColor)) ? Number(product.selectedColor) : 0;
+        const colorIndex = preferredColorIndex >= 0
+            ? preferredColorIndex
+            : (savedColorIndex >= 0 && savedColorIndex < colors.length ? savedColorIndex : 0);
+
+        return { product, sizes, size: sizes[0], colors, colorIndex };
+    });
+
+    if (resolvedItems.some((entry) => !entry)) {
+        setHomeOptionsStatus('One of these items is currently unavailable.');
+        return;
+    }
+
+    homeProductOptionsState.items = resolvedItems;
+    const dialog = document.getElementById('home-options-dialog');
+    const checkoutButton = document.getElementById('home-options-checkout');
+    if (!dialog || !checkoutButton) return;
+
+    dialog.dataset.bundle = String(resolvedItems.length > 1);
+    checkoutButton.disabled = false;
+    setHomeOptionsStatus('');
+    renderHomeProductOptions();
+    initializeHomeProductOptionsDialog();
+    if (!dialog.open) dialog.showModal();
+}
+
+function addHomeOptionsToCart() {
+    if (!homeProductOptionsState.items.length) return;
+
+    homeProductOptionsState.items.forEach((entry) => {
+        const product = entry.product;
+        const color = entry.colors[entry.colorIndex] || { name: 'Default' };
+        const productId = String(product.productId || product.id);
+        const selectedSize = String(entry.size || 'default');
+        const selectedColor = String(color.name || 'Default');
+        const existing = cart.find((item) => (
+            String(item.productId || item.id).toLowerCase() === productId.toLowerCase()
+            && String(item.size || '').toLowerCase() === selectedSize.toLowerCase()
+            && String(item.color || '').toLowerCase() === selectedColor.toLowerCase()
+        ));
+
+        if (existing) {
+            existing.quantity = Math.max(1, Number(existing.quantity) || 1) + 1;
+        } else {
+            cart.push({
+                id: product.id,
+                productId,
+                name: product.name,
+                price: Number(product.price) || 0,
+                quantity: 1,
+                image: getHomeOptionImage(entry),
+                freeShipping: !!product.freeShipping,
+                size: selectedSize,
+                color: selectedColor
+            });
+        }
+    });
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartDisplay();
+    document.getElementById('home-options-dialog')?.close();
+    showAddToCartSuccess();
+}
+
+async function checkoutHomeOptions() {
+    const checkoutButton = document.getElementById('home-options-checkout');
+    if (!homeProductOptionsState.items.length) return;
+
+    const checkoutItems = [];
+    for (const entry of homeProductOptionsState.items) {
+        const color = entry.colors[entry.colorIndex] || { name: 'Default' };
+        const productId = String(entry.product.productId || entry.product.id);
+        const priceId = getStripePriceIdForProduct(productId);
+        if (!entry.size || !priceId) {
+            setHomeOptionsStatus(!priceId ? `Missing Stripe price for ${entry.product.name}.` : 'Choose a size for every item.');
+            return;
+        }
+
+        checkoutItems.push({
+            productId,
+            name: entry.product.name,
+            priceId,
+            quantity: 1,
+            size: normalizeExpressVariant(entry.size),
+            color: normalizeExpressColorKey(color.name),
+            sizeLabel: String(entry.size).toUpperCase(),
+            colorLabel: String(color.name || 'Default')
+        });
+    }
+
+    checkoutButton.disabled = true;
+    checkoutButton.setAttribute('aria-busy', 'true');
+    checkoutButton.textContent = 'Opening Stripe…';
+    setHomeOptionsStatus('');
+
+    try {
+        await createExpressCheckoutSession(checkoutItems.length === 1 ? checkoutItems[0] : { items: checkoutItems });
+    } catch (error) {
+        setHomeOptionsStatus(error.message || 'Checkout failed. Please try again.');
+    } finally {
+        if (checkoutButton.isConnected) {
+            checkoutButton.disabled = false;
+            checkoutButton.removeAttribute('aria-busy');
+            checkoutButton.textContent = 'Express Checkout';
+        }
+    }
+}
+
+function initializeHomeProductOptionsDialog() {
+    const dialog = document.getElementById('home-options-dialog');
+    if (!dialog || dialog.dataset.initialized === 'true') return;
+    dialog.dataset.initialized = 'true';
+
+    document.getElementById('home-options-close')?.addEventListener('click', () => dialog.close());
+    document.getElementById('home-options-add')?.addEventListener('click', addHomeOptionsToCart);
+    document.getElementById('home-options-checkout')?.addEventListener('click', checkoutHomeOptions);
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+}
+
 function handleExpressButtonClick(event, productId) {
     if (event) {
         event.preventDefault();
@@ -7078,7 +7748,7 @@ function handleExpressButtonClick(event, productId) {
         }
     }
 
-    openExpressCheckout(null, productId);
+    openHomeProductOptions(productId);
     return false;
 }
 
@@ -7225,26 +7895,16 @@ function addToCart(id, name, price, image) {
 }
 
 function expressWavyTeeWaffleBarrelSet() {
-    const tee = productsData.find((p) => p.productId === 'oversized-wavy-grid-tshirt');
-    const barrel = productsData.find((p) => p.productId === 'waffle-barrel');
-
-    if (!tee || !barrel) return;
-
-    openExpressBundleCheckout(null, [
-        { productId: tee.id, preferredColor: 'White' },
-        { productId: barrel.id, preferredColor: 'Black' }
+    openHomeProductOptions(null, [
+        { productId: 'oversized-wavy-grid-tshirt', preferredColor: 'White' },
+        { productId: 'waffle-barrel', preferredColor: 'Black' }
     ]);
 }
 
 function expressScriptZipPantsSet() {
-    const zip = productsData.find(p => p.productId === 'script-zip-hoodie');
-    const pants = productsData.find(p => p.productId === 'safire-sweatpants');
-
-    if (!zip || !pants) return;
-
-    openExpressBundleCheckout(null, [
-        { productId: zip.id, preferredColor: 'Light Grey' },
-        { productId: pants.id, preferredColor: 'Light Grey' }
+    openHomeProductOptions(null, [
+        { productId: 'script-zip-hoodie', preferredColor: 'Light Grey' },
+        { productId: 'safire-sweatpants', preferredColor: 'Light Grey' }
     ]);
 }
 

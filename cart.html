@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAFIRE Cart</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon-diamond.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261129-3">
+    <link rel="stylesheet" href="css/style.css?v=20261231-9">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRDGNCGW"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -39,8 +39,46 @@
                 <span>Total</span>
                 <strong id="cart-total">$0</strong>
             </div>
-            <button class="add-btn" type="button" onclick="checkout()">Proceed to Checkout</button>
+            <label class="terms-acceptance" for="accept-terms">
+                <input id="accept-terms" type="checkbox" aria-describedby="terms-checkout-note">
+                <span>I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a></span>
+            </label>
+            <p class="terms-checkout-note" id="terms-checkout-note">Accept the terms to continue to checkout.</p>
+            <button class="add-btn" id="cart-checkout-button" type="button" onclick="checkout()" disabled>Proceed to Checkout</button>
         </section>
+
+        <dialog class="recommendation-dialog" id="recommendation-dialog" aria-labelledby="recommendation-dialog-title">
+            <div class="recommendation-dialog-panel">
+                <button class="recommendation-dialog-close" id="recommendation-dialog-close" type="button" aria-label="Close product options">×</button>
+                <div class="recommendation-dialog-layout">
+                    <div class="recommendation-dialog-image-wrap">
+                        <img id="recommendation-dialog-image" src="" alt="">
+                    </div>
+                    <div class="recommendation-dialog-content">
+                        <p class="recommendation-dialog-eyebrow">Frequently Bought With</p>
+                        <h2 id="recommendation-dialog-title"></h2>
+                        <p class="recommendation-dialog-price" id="recommendation-dialog-price"></p>
+
+                        <div class="recommendation-dialog-option">
+                            <p class="recommendation-dialog-label">Select size</p>
+                            <div class="recommendation-dialog-sizes" id="recommendation-dialog-sizes" role="group" aria-label="Available sizes"></div>
+                        </div>
+
+                        <div class="recommendation-dialog-option" id="recommendation-dialog-color-option">
+                            <p class="recommendation-dialog-label">Select color</p>
+                            <div class="recommendation-dialog-colors" id="recommendation-dialog-colors" role="group" aria-label="Available colors"></div>
+                            <p class="recommendation-dialog-selected-color" id="recommendation-dialog-selected-color"></p>
+                        </div>
+
+                        <p class="recommendation-dialog-status" id="recommendation-dialog-status" role="status" aria-live="polite"></p>
+                        <div class="recommendation-dialog-actions">
+                            <button class="recommendation-dialog-add" id="recommendation-dialog-add" type="button">Add to Bag</button>
+                            <button class="recommendation-dialog-checkout" id="recommendation-dialog-checkout" type="button">Express Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </dialog>
 
         <section class="frequently-bought">
             <p class="frequently-bought-label">Frequently Bought With</p>
@@ -49,9 +87,9 @@
     </main>
 
     <script src="https://js.stripe.com/v3/"></script>
-    <script src="js/products.js?v=20261129-2"></script>
+    <script src="js/products.js?v=20261231-2"></script>
     <script src="js/sample-sale.js?v=20261228-1"></script>
-    <script src="js/cart.js?v=20261227-5"></script>
+    <script src="js/cart.js?v=20261231-7"></script>
     <script>
         document.querySelectorAll('.sale-note, .cart-item-price-old, .cart-summary-sale-old, [class*="sale-price-old"], [class*="sale-price-current"].sale-price-current').forEach((element) => element.remove());
 
